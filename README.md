@@ -1,24 +1,36 @@
 # Portfólio de Francisco Anderson
 
-Site estático, sem etapa de build. Publicado em https://andersonndiass.github.io/Portfolio/
+Site estático, sem etapa de build, em inglês e português. Publicado em https://andersonndiass.github.io/Portfolio/
+
+- Inglês (padrão): `index.html` e `projects.html`, na raiz.
+- Português: `pt/index.html` e `pt/projetos.html`.
+- O seletor EN/PT no topo leva para a mesma seção na outra língua.
 
 ## Ver no computador
 ```
 python -m http.server 8000
 ```
-Abra http://localhost:8000. Abrir o `index.html` direto também funciona.
+Abra http://localhost:8000 (inglês) ou http://localhost:8000/pt/ (português).
 
 ## Onde mexer
+Um texto alterado precisa ser trocado nas duas línguas.
+
+| O quê | Inglês | Português |
+|---|---|---|
+| Abertura, experiência, sobre e contato | `index.html` | `pt/index.html` |
+| Aba Projetos | `projects.html` | `pt/projetos.html` |
+| Perguntas da abertura, exercício, filme e terminal | `assets/js/main.js` (bloco `EN`) | `assets/js/main.js` (bloco em português) |
+| Status dos agentes e botão de pausa | `assets/js/efeitos.js` | `assets/js/efeitos.js` |
+| Currículo em PDF | `assets/resume-francisco-anderson.pdf` | `assets/curriculo-francisco-anderson.pdf` |
+| Fonte do currículo (abra no navegador e imprima em PDF) | `fontes/curriculo/cv-en.html` | `fontes/curriculo/cv.html` |
+| Filme da fábrica | `assets/video/factory*.mp4`, fonte em `fontes/filme/*-en/` | `assets/video/fabrica*.mp4`, fonte em `fontes/filme/horizontal` e `vertical` |
+
 | O quê | Arquivo |
 |---|---|
-| Textos e projetos | `index.html` |
 | Cores, fonte e espaçamento | variáveis no início de `assets/css/style.css` |
 | Efeitos (rede, orb, pulsos, luz do cursor, nome "hacker", contadores) | `assets/css/efeitos.css` e `assets/js/efeitos.js` |
-| Perguntas da abertura, exercício e terminal | `assets/js/main.js` |
 | Foto | `assets/img/francisco.webp` (quadrada) |
-| Currículo | `assets/curriculo-francisco-anderson.pdf` |
-| Filme da fábrica | `assets/video/`, com a fonte HyperFrames em `fontes/filme/` |
-| Fonte do currículo | `fontes/curriculo/cv.html` (abra no navegador e imprima em PDF) |
+| Imagem de prévia dos links | `assets/img/share-en.jpg` e `assets/img/share.jpg` |
 
 ## Efeitos
 - Tudo roda num só laço de animação e para quando sai da tela.
@@ -28,7 +40,9 @@ Abra http://localhost:8000. Abrir o `index.html` direto também funciona.
 - No terminal: `sudo hack` liga o modo alerta, `reset` desfaz e `reboot` reinicia.
 
 ## Projetos do estágio
-Aparecem em versão anônima, por causa da LGPD e do sigilo da empresa: sem nome de empresa, fornecedor ou clientes, e com dados fictícios nas demonstrações. Os valores da simulação de custo são os reais, com essa ressalva no próprio site.
+Na aba Projetos aparecem em versão anônima, por causa da LGPD e do sigilo da empresa: sem fornecedor nem clientes, e com dados fictícios nas demonstrações. Os valores reais da simulação de custo ficam na seção Experiência da página inicial.
+
+Links antigos como `#projetos` ou `#fabrica` na página inicial abrem a aba Projetos.
 
 ## Créditos
 - Fonte Host Grotesk, licença SIL Open Font (`assets/fonts/`).

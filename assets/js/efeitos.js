@@ -9,6 +9,7 @@
   const $ = (s, r = doc) => r.querySelector(s);
   const $$ = (s, r = doc) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EN = /^en/i.test(root.lang); /* textos e números no idioma da página */
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const small = matchMedia('(max-width: 760px)').matches;
   const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -323,11 +324,11 @@ col=pow(tone(col),vec3(1./2.2));gl_FragColor=vec4(col*al,al);}`;
   /* 5. Números que contam até o valor final */
   const formato = el => {
     const d = el.dataset, dec = +(d.dec || 0);
-    const br = (n, c) => n.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+    const br = (n, c) => n.toLocaleString(EN ? 'en-US' : 'pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
     if (d.fmt === 'brl') return n => 'R$ ' + br(n, 2);
-    if (d.fmt === 'mil') return n => 'R$ ' + br(n, dec) + ' mil';
+    if (d.fmt === 'mil') return n => 'R$ ' + br(n, dec) + (EN ? 'k' : ' mil');
     if (d.fmt === 'pct') return n => Math.round(n) + '%';
-    if (d.fmt === 'de') return n => Math.round(n) + ' de ' + d.of;
+    if (d.fmt === 'de') return n => Math.round(n) + (EN ? ' of ' : ' de ') + d.of;
     return n => String(Math.round(n));
   };
   function travar(el) {
@@ -373,9 +374,10 @@ col=pow(tone(col),vec3(1./2.2));gl_FragColor=vec4(col*al,al);}`;
     const em = (ms, fn) => card._r.push(later(fn, ms));
     box.classList.remove('writing'); box.classList.add('working'); ob.forca(1);
     mostrar(preparar(out), 0);
-    st.textContent = 'Coordenador dividindo a pergunta';
-    em(1650, () => { st.textContent = 'Agentes consultando o portfólio'; if (rp) rp.mensagem(); });
-    em(2470, () => { st.textContent = 'Redator escrevendo a resposta'; });
+    const S = EN ? ['Coordinator splitting the question', 'Agents searching the portfolio', 'Writer drafting the answer'] : ['Coordenador dividindo a pergunta', 'Agentes consultando o portfólio', 'Redator escrevendo a resposta'];
+    st.textContent = S[0];
+    em(1650, () => { st.textContent = S[1]; if (rp) rp.mensagem(); });
+    em(2470, () => { st.textContent = S[2]; });
     em(3100, () => { box.classList.add('writing'); });
     em(3320, () => { /* o status já sumiu: o texto não nasce por cima dele */
       digitar(out, 11).then(() => { box.classList.remove('working', 'writing'); ob.forca(.15); });
@@ -491,7 +493,8 @@ col=pow(tone(col),vec3(1./2.2));gl_FragColor=vec4(col*al,al);}`;
     addEventListener('scroll', () => { if (!pend) pend = requestAnimationFrame(calc); }, { passive: true });
     calc();
     const links = $$('#menu a[href^="#"]');
-    const alvos = ['#inicio', ...links.map(a => a.getAttribute('href'))].map(h => $(h)).filter(Boolean);
+    if (!links.length || $('#menu [aria-current="page"]')) return; /* na aba Projetos o item da página já fica marcado */
+    const alvos = [$('.hero'), ...links.map(a => $(a.getAttribute('href')))].filter(Boolean);
     if (!('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
@@ -508,7 +511,7 @@ col=pow(tone(col),vec3(1./2.2));gl_FragColor=vec4(col*al,al);}`;
   if (!calm) {
     const bt = $('.movimento');
     if (bt) {
-      const rotulo = () => { const t = parado ? 'Retomar animações' : 'Pausar animações'; bt.setAttribute('aria-label', t); bt.title = t; bt.classList.toggle('off', parado); };
+      const rotulo = () => { const t = parado ? (EN ? 'Resume animations' : 'Retomar animações') : (EN ? 'Pause animations' : 'Pausar animações'); bt.setAttribute('aria-label', t); bt.title = t; bt.classList.toggle('off', parado); };
       rotulo();
       bt.addEventListener('click', () => { movimento(parado); rotulo(); });
     }

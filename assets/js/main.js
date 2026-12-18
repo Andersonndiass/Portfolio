@@ -4,24 +4,96 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const fx = window.fx || null; /* efeitos.js; o site funciona sem ele */
+  const EN = /^en/i.test(document.documentElement.lang);
+
+  /* As seções têm nomes diferentes em cada idioma */
+  const PT_EN = { inicio: 'home', conteudo: 'content', experiencia: 'experience', sobre: 'about', contato: 'contact', estagio: 'internship', pessoais: 'personal', automacao: 'automation', fabrica: 'factory', 'jogos-e-apps': 'games-and-apps' };
+  const EN_PT = Object.fromEntries(Object.entries(PT_EN).map(([p, e]) => [e, p]));
+  const traduzir = (id, paraEN) => (paraEN ? PT_EN[id] : EN_PT[id]) || id;
+
+  const T = EN ? {
+    aba: 'projects.html', exp: 'experience', fab: 'factory', menu: 'Menu', fechar: 'Close', tocar: 'Play', pausar: 'Pause', abrindo: 'Opening...',
+    respostas: {
+      ia: ['Projects', 'Experience', 'Two assistants that answer questions about Power BI, an MCP connector, a filter factory run by several agents, and a STEM tutor.', 'projects.html', 'See the AI projects'],
+      dados: ['Dashboards', 'Pipelines', 'Yes. Semantic models, DAX, RLS and goal dashboards, backed by PySpark pipelines in Microsoft Fabric.', 'projects.html#automation', 'See the data work'],
+      orq: ['Builders', 'Review', 'Yes. In the filter factory, the orchestrator hands out the work and a coordinator agent reviews every delivery.', 'projects.html#factory', 'See the filter factory']
+    },
+    dicas: {
+      a: ['no', 'Almost', 'The first term is right. In the second one, the derivative of 3x is a constant.'],
+      b: ['ok', 'Correct', 'That\u2019s it. The exponent comes down and multiplies: 3 · 2x² = 6x², and 3x becomes 3.'],
+      c: ['no', 'Not yet', 'Review the power rule on 2x³: the exponent 3 multiplies the coefficient 2.']
+    },
+    term: {
+      help: 'Commands: about, skills, projects, experience, tutor, factory, contact, sudo hire-me, sudo hack, reset, clear, reboot',
+      about: 'Francisco Anderson, Data & BI. From the pipeline to the AI assistant.',
+      skills: 'Power BI, DAX, Microsoft Fabric, PySpark, SQL, Python, MCP, AI agents, Godot',
+      email: 'Opening your e-mail: andersondiasss018@gmail.com',
+      hire: 'Access granted. WhatsApp is right next to this terminal.',
+      hack: 'Access denied. This attempt has been logged. Type reset to restore.',
+      reset: 'System restored successfully.',
+      reboot: 'System rebooted successfully.',
+      nao: c => `Command not found: ${c}. Type help.`
+    }
+  } : {
+    aba: 'projetos.html', exp: 'experiencia', fab: 'fabrica', menu: 'Menu', fechar: 'Fechar', tocar: 'Reproduzir', pausar: 'Pausar', abrindo: 'Abrindo...',
+    respostas: {
+      ia: ['Projetos', 'Experiência', 'Dois assistentes que respondem sobre Power BI, um conector MCP, uma fábrica de filtros com vários agentes e um tutor de exatas.', 'projetos.html', 'Ver os projetos de IA'],
+      dados: ['Painéis', 'Pipelines', 'Sim. Modelos semânticos, DAX, RLS e painéis de metas, com pipelines em PySpark no Microsoft Fabric por trás.', 'projetos.html#automacao', 'Ver o trabalho com dados'],
+      orq: ['Construtores', 'Revisão', 'Sim. Na fábrica de filtros, o orquestrador distribui o trabalho e um agente coordenador revisa cada entrega.', 'projetos.html#fabrica', 'Ver a fábrica de filtros']
+    },
+    dicas: {
+      a: ['no', 'Quase lá', 'O primeiro termo está certo. No segundo, a derivada de 3x é uma constante.'],
+      b: ['ok', 'Correto', 'Isso mesmo. O expoente desce multiplicando: 3 · 2x² = 6x², e 3x vira 3.'],
+      c: ['no', 'Ainda não', 'Revise a regra da potência em 2x³: o expoente 3 multiplica o coeficiente 2.']
+    },
+    term: {
+      help: 'Comandos: about, skills, projetos, experiencia, tutor, fabrica, contact, sudo hire-me, sudo hack, reset, clear, reboot',
+      about: 'Francisco Anderson, Dados & BI. Do pipeline ao assistente de IA.',
+      skills: 'Power BI, DAX, Microsoft Fabric, PySpark, SQL, Python, MCP, agentes de IA, Godot',
+      email: 'Abrindo o e-mail: andersondiasss018@gmail.com',
+      hire: 'Acesso concedido. O WhatsApp está logo ao lado.',
+      hack: 'Acesso negado. Essa tentativa foi registrada. Digite reset para restaurar.',
+      reset: 'Sistema restaurado com sucesso.',
+      reboot: 'Sistema reiniciado com sucesso.',
+      nao: c => `Comando não encontrado: ${c}. Digite help.`
+    }
+  };
+
+  /* Links antigos (#projetos, #fabrica...) e seções com o nome da outra língua */
+  const NA_ABA = ['projetos', 'projects', 'whatsapp', 'power-bi', 'mcp', 'fabrica', 'factory', 'tutor', 'automacao', 'automation', 'jogos-e-apps', 'games-and-apps', 'estagio', 'internship', 'pessoais', 'personal'];
+  const antigo = decodeURIComponent(location.hash.slice(1));
+  if (antigo && !document.getElementById(antigo)) {
+    const id = traduzir(antigo, EN);
+    if (document.getElementById(id)) location.replace('#' + id);
+    else if (NA_ABA.includes(antigo)) { location.replace(T.aba + (/^(projetos|projects)$/.test(antigo) ? '' : '#' + id)); return; }
+  }
+
+  /* Seletor de idioma: abre a mesma seção na outra língua */
+  const secaoAtual = () => {
+    if (location.hash) return decodeURIComponent(location.hash.slice(1));
+    let atual = '';
+    for (const el of $$('main section[id], main .work[id], footer[id]')) if (el.getBoundingClientRect().top < innerHeight * .4) atual = el.id;
+    return atual;
+  };
+  $$('.lang a[hreflang]').forEach(a => a.addEventListener('click', () => {
+    const id = secaoAtual(), base = a.getAttribute('href').split('#')[0];
+    if (id && !/^(inicio|home)$/.test(id)) a.setAttribute('href', base + '#' + traduzir(id, /^en/i.test(a.hreflang)));
+  }));
 
   /* Menu no celular */
   const burger = $('.burger'), nav = $('#menu');
-  const menu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Fechar' : 'Menu'; };
-  burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
+  if (burger && nav) {
+    const menu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? T.fechar : T.menu; };
+    burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
+  }
 
   /* Equipe de agentes da abertura */
   const team = $('#equipe');
-  const answers = {
-    ia: ['Projetos', 'Experiência', 'Dois assistentes que respondem sobre Power BI, um conector MCP, uma fábrica de filtros com vários agentes e um tutor de exatas.', '#projetos', 'Ver os projetos de IA'],
-    dados: ['Painéis', 'Pipelines', 'Sim. Modelos semânticos, DAX, RLS e painéis de metas, com pipelines em PySpark no Microsoft Fabric por trás.', '#automacao', 'Ver o trabalho com dados'],
-    orq: ['Construtores', 'Revisão', 'Sim. Na fábrica de filtros, o orquestrador distribui o trabalho e um agente coordenador revisa cada entrega.', '#fabrica', 'Ver a fábrica de filtros']
-  };
   let current = 'ia', announce = false;
   const answer = () => {
-    const [, , text, href, label] = answers[current];
+    const [, , text, href, label] = T.respostas[current];
     if (fx) { fx.responder(team, text, href, label, announce); return; }
     $('[data-answer]', team).textContent = text;
     const link = $('[data-link]', team); link.href = href; link.textContent = label;
@@ -30,7 +102,7 @@
   /* Cenas: tocam uma vez quando entram na tela */
   const play = s => {
     s.classList.remove('play'); void s.offsetWidth; s.classList.add('play');
-    if (s === team) answer(); else if (fx) fx.cena(s);
+    if (team && s === team) answer(); else if (fx) fx.cena(s);
   };
   const scenes = $$('.scene');
   if ('IntersectionObserver' in window) {
@@ -41,64 +113,66 @@
   } else scenes.forEach(play);
   $$('.again').forEach(b => b.addEventListener('click', () => play(b.closest('.scene'))));
 
-  $$('.chip', team).forEach(c => c.addEventListener('click', () => {
+  if (team) $$('.chip', team).forEach(c => c.addEventListener('click', () => {
     $$('.chip', team).forEach(x => x.setAttribute('aria-pressed', x === c));
     current = c.dataset.q; announce = true;
-    const [a, b] = answers[current];
+    const [a, b] = T.respostas[current];
     $('[data-a]', team).textContent = a; $('[data-b]', team).textContent = b;
     play(team);
   }));
 
-  /* Filme da fábrica: toca só quando visível, com pausa manual */
+  /* Filme da fábrica: toca só quando visível, com pausa manual e a pausa geral */
   const film = $('#filme'), fb = $('#filme-btn');
-  let held = calm.matches || !!(fx && fx.parado()), seen = false;
-  const sync = () => { fb.textContent = film.paused ? 'Reproduzir' : 'Pausar'; };
-  film.addEventListener('play', sync); film.addEventListener('pause', sync);
-  fb.addEventListener('click', () => { if (film.paused) { held = false; film.play().catch(sync); } else { held = true; film.pause(); } });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
-    seen = e.isIntersecting;
-    if (seen && !held) film.play().catch(sync); else if (!seen) film.pause();
-  }, { threshold: .35 }).observe(film);
-  document.addEventListener('fx:movimento', e => {
-    held = e.detail.parado;
-    if (held) film.pause(); else if (seen) film.play().catch(sync);
-  });
-  if (matchMedia('(max-width:760px)').matches) { film.poster = 'assets/video/fabrica-vertical.jpg'; film.width = 1080; film.height = 1350; }
+  if (film && fb) {
+    let held = calm.matches || !!(fx && fx.parado()), seen = false;
+    const sync = () => { fb.textContent = film.paused ? T.tocar : T.pausar; };
+    film.addEventListener('play', sync); film.addEventListener('pause', sync);
+    fb.addEventListener('click', () => { if (film.paused) { held = false; film.play().catch(sync); } else { held = true; film.pause(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen && !held) film.play().catch(sync); else if (!seen) film.pause();
+    }, { threshold: .35 }).observe(film);
+    document.addEventListener('fx:movimento', e => {
+      held = e.detail.parado;
+      if (held) film.pause(); else if (seen) film.play().catch(sync);
+    });
+    if (matchMedia('(max-width:760px)').matches && film.dataset.posterV) { film.poster = film.dataset.posterV; film.width = 1080; film.height = 1350; }
+  }
 
   /* Exercício do tutor */
-  const tips = {
-    a: ['no', 'Quase lá', 'O primeiro termo está certo. No segundo, a derivada de 3x é uma constante.'],
-    b: ['ok', 'Correto', 'Isso mesmo. O expoente desce multiplicando: 3 · 2x² = 6x², e 3x vira 3.'],
-    c: ['no', 'Ainda não', 'Revise a regra da potência em 2x³: o expoente 3 multiplica o coeficiente 2.']
-  };
   const opts = $$('.opt'), out = $('#quiz-r');
   opts.forEach(o => o.addEventListener('click', () => {
     opts.forEach(x => { delete x.dataset.state; x.lastElementChild.textContent = ''; });
-    const [state, tag, text] = tips[o.dataset.v];
+    const [state, tag, text] = T.dicas[o.dataset.v];
     o.dataset.state = state; o.lastElementChild.textContent = tag; out.textContent = text;
     if (fx) { if (state === 'ok') fx.faisca(o); else fx.tremer(o); }
   }));
 
   /* Terminal */
   const body = $('.shell-body'), input = $('#cmd');
+  if (!body || !input) return;
   const say = (text, cls) => {
     const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls;
     body.append(p); body.scrollTop = body.scrollHeight;
     if (fx && cls !== 'you') fx.digitar(p, 9).then(() => { body.scrollTop = body.scrollHeight; });
   };
-  const go = id => { $(id).scrollIntoView(); return 'Abrindo...'; };
+  const go = alvo => { const el = alvo.startsWith('#') && $(alvo); if (el) el.scrollIntoView(); else location.href = alvo; return T.abrindo; };
+  const projetos = () => go(T.aba), experiencia = () => go('#' + T.exp), fabrica = () => go(T.aba + '#' + T.fab);
   const cmds = {
-    help: () => 'Comandos: about, skills, projetos, tutor, fabrica, contact, sudo hire-me, sudo hack, reset, clear, reboot',
-    about: () => 'Francisco Anderson, Dados & BI. Do pipeline ao assistente de IA.',
-    skills: () => 'Power BI, DAX, Microsoft Fabric, PySpark, SQL, Python, MCP, agentes de IA, Godot',
-    projetos: () => go('#projetos'), tutor: () => go('#tutor'), fabrica: () => go('#fabrica'),
-    contact: () => { location.href = 'mailto:andersondiasss018@gmail.com'; return 'Abrindo o e-mail: andersondiasss018@gmail.com'; },
-    'sudo hire-me': () => 'Acesso concedido. O WhatsApp está logo ao lado.',
-    'sudo hack': () => { if (fx) fx.alerta(true); else document.documentElement.classList.add('alerta'); return 'Acesso negado. Essa tentativa foi registrada. Digite reset para restaurar.'; },
-    reset: () => { if (fx) fx.alerta(false); else document.documentElement.classList.remove('alerta'); return 'Sistema restaurado com sucesso.'; },
+    help: () => T.term.help,
+    about: () => T.term.about,
+    skills: () => T.term.skills,
+    projects: projetos, projetos,
+    experience: experiencia, experiencia, 'experiência': experiencia,
+    tutor: () => go(T.aba + '#tutor'),
+    factory: fabrica, fabrica, 'fábrica': fabrica,
+    contact: () => { location.href = 'mailto:andersondiasss018@gmail.com'; return T.term.email; },
+    'sudo hire-me': () => T.term.hire,
+    'sudo hack': () => { if (fx) fx.alerta(true); else document.documentElement.classList.add('alerta'); return T.term.hack; },
+    reset: () => { if (fx) fx.alerta(false); else document.documentElement.classList.remove('alerta'); return T.term.reset; },
     clear: () => { body.replaceChildren(); return ''; },
     reboot: () => {
-      const done = () => { body.replaceChildren(); say('Sistema reiniciado com sucesso.'); };
+      const done = () => { body.replaceChildren(); say(T.term.reboot); };
       if (fx) fx.flash(done); else done();
       return '';
     }
@@ -110,7 +184,7 @@
     if (!c) return;
     past.push(c); at = past.length;
     say('$ ' + c, 'you');
-    const r = Object.hasOwn(cmds, c) ? cmds[c]() : `Comando não encontrado: ${c}. Digite help.`;
+    const r = Object.hasOwn(cmds, c) ? cmds[c]() : T.term.nao(c);
     if (r) say(r);
   });
   input.addEventListener('keydown', e => {
