@@ -5,18 +5,25 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const fx = window.fx || null; /* efeitos.js; o site funciona sem ele */
   const EN = /^en/i.test(document.documentElement.lang);
+  /* Endereços do site a partir deste arquivo, para funcionar em qualquer pasta */
+  const RAIZ = new URL('../../', document.currentScript ? document.currentScript.src : location.href);
+  const url = p => new URL(p, RAIZ).href;
+  const CASE = s => url((EN ? 'projects/' : 'pt/projetos/') + s + '.html');
+  const PAG = { projetos: url(EN ? 'projects.html' : 'pt/projetos.html'), exp: url(EN ? 'experience.html' : 'pt/experiencia.html') };
 
   /* As seções têm nomes diferentes em cada idioma */
-  const PT_EN = { inicio: 'home', conteudo: 'content', experiencia: 'experience', sobre: 'about', contato: 'contact', estagio: 'internship', pessoais: 'personal', automacao: 'automation', fabrica: 'factory', 'jogos-e-apps': 'games-and-apps' };
+  const PT_EN = { inicio: 'home', conteudo: 'content', experiencia: 'experience', sobre: 'about', contato: 'contact', estagio: 'internship', pessoais: 'personal', automacao: 'automation', fabrica: 'factory', 'jogos-e-apps': 'games-and-apps',
+    'visao-geral': 'overview', 'como-funciona': 'how-it-works', decisoes: 'decisions', 'ao-vivo': 'live', galeria: 'gallery', proximo: 'next', todos: 'all', outros: 'other',
+    resultados: 'results', fases: 'phases', cargos: 'roles', competencias: 'skills', formacao: 'education', trabalhos: 'work' };
   const EN_PT = Object.fromEntries(Object.entries(PT_EN).map(([p, e]) => [e, p]));
   const traduzir = (id, paraEN) => (paraEN ? PT_EN[id] : EN_PT[id]) || id;
 
   const T = EN ? {
     aba: 'projects.html', exp: 'experience', fab: 'factory', menu: 'Menu', fechar: 'Close', tocar: 'Play', pausar: 'Pause', abrindo: 'Opening...',
     respostas: {
-      ia: ['Projects', 'Experience', 'Two assistants that answer questions about Power BI, an MCP connector, a filter factory run by several agents, and a STEM tutor.', 'projects.html', 'See the AI projects'],
-      dados: ['Dashboards', 'Pipelines', 'Yes. Semantic models, DAX, RLS and goal dashboards, backed by PySpark pipelines in Microsoft Fabric.', 'projects.html#automation', 'See the data work'],
-      orq: ['Builders', 'Review', 'Yes. In the filter factory, the orchestrator hands out the work and a coordinator agent reviews every delivery.', 'projects.html#factory', 'See the filter factory']
+      ia: ['Projects', 'Experience', 'Two assistants that answer questions about Power BI, an MCP connector, a filter factory run by several agents, and a STEM tutor.', url('projects.html') + '#ai', 'See the AI projects'],
+      dados: ['Dashboards', 'Pipelines', 'Yes. Semantic models, DAX, RLS and goal dashboards, backed by PySpark pipelines in Microsoft Fabric.', CASE('data-automation'), 'See the data work'],
+      orq: ['Builders', 'Review', 'Yes. In the filter factory, the orchestrator hands out the work and a coordinator agent reviews every delivery.', CASE('filter-factory'), 'See the filter factory']
     },
     dicas: {
       a: ['no', 'Almost', 'The first term is right. In the second one, the derivative of 3x is a constant.'],
@@ -37,9 +44,9 @@
   } : {
     aba: 'projetos.html', exp: 'experiencia', fab: 'fabrica', menu: 'Menu', fechar: 'Fechar', tocar: 'Reproduzir', pausar: 'Pausar', abrindo: 'Abrindo...',
     respostas: {
-      ia: ['Projetos', 'Experiência', 'Dois assistentes que respondem sobre Power BI, um conector MCP, uma fábrica de filtros com vários agentes e um tutor de exatas.', 'projetos.html', 'Ver os projetos de IA'],
-      dados: ['Painéis', 'Pipelines', 'Sim. Modelos semânticos, DAX, RLS e painéis de metas, com pipelines em PySpark no Microsoft Fabric por trás.', 'projetos.html#automacao', 'Ver o trabalho com dados'],
-      orq: ['Construtores', 'Revisão', 'Sim. Na fábrica de filtros, o orquestrador distribui o trabalho e um agente coordenador revisa cada entrega.', 'projetos.html#fabrica', 'Ver a fábrica de filtros']
+      ia: ['Projetos', 'Experiência', 'Dois assistentes que respondem sobre Power BI, um conector MCP, uma fábrica de filtros com vários agentes e um tutor de exatas.', url('pt/projetos.html') + '#ia', 'Ver os projetos de IA'],
+      dados: ['Painéis', 'Pipelines', 'Sim. Modelos semânticos, DAX, RLS e painéis de metas, com pipelines em PySpark no Microsoft Fabric por trás.', CASE('data-automation'), 'Ver o trabalho com dados'],
+      orq: ['Construtores', 'Revisão', 'Sim. Na fábrica de filtros, o orquestrador distribui o trabalho e um agente coordenador revisa cada entrega.', CASE('filter-factory'), 'Ver a fábrica de filtros']
     },
     dicas: {
       a: ['no', 'Quase lá', 'O primeiro termo está certo. No segundo, a derivada de 3x é uma constante.'],
@@ -60,12 +67,15 @@
   };
 
   /* Links antigos (#projetos, #fabrica...) e seções com o nome da outra língua */
-  const NA_ABA = ['projetos', 'projects', 'whatsapp', 'power-bi', 'mcp', 'fabrica', 'factory', 'tutor', 'automacao', 'automation', 'jogos-e-apps', 'games-and-apps', 'estagio', 'internship', 'pessoais', 'personal'];
+  const CASOS = { whatsapp: 'whatsapp-assistant', 'power-bi': 'power-bi-chat', mcp: 'power-bi-mcp', automacao: 'data-automation', automation: 'data-automation', fabrica: 'filter-factory', factory: 'filter-factory', tutor: 'stem-tutor' };
+  const NA_ABA = ['projetos', 'projects', 'jogos-e-apps', 'games-and-apps', 'estagio', 'internship', 'pessoais', 'personal'];
+  const FILTRO = ['jogos-e-apps', 'games-and-apps', 'estagio', 'internship', 'pessoais', 'personal', 'ia', 'ai'];
   const antigo = decodeURIComponent(location.hash.slice(1));
-  if (antigo && !document.getElementById(antigo)) {
+  if (antigo && !document.getElementById(antigo) && !(document.getElementById('grid') && FILTRO.includes(antigo))) {
     const id = traduzir(antigo, EN);
     if (document.getElementById(id)) location.replace('#' + id);
-    else if (NA_ABA.includes(antigo)) { location.replace(T.aba + (/^(projetos|projects)$/.test(antigo) ? '' : '#' + id)); return; }
+    else if (CASOS[antigo]) { location.replace(CASE(CASOS[antigo])); return; }
+    else if (NA_ABA.includes(antigo)) { location.replace(PAG.projetos + (/^(projetos|projects)$/.test(antigo) ? '' : '#' + antigo)); return; }
   }
 
   /* Seletor de idioma: abre a mesma seção na outra língua */
@@ -153,14 +163,14 @@
     if (fx && cls !== 'you') fx.digitar(p, 9).then(() => { body.scrollTop = body.scrollHeight; });
   };
   const go = alvo => { const el = alvo.startsWith('#') && $(alvo); if (el) el.scrollIntoView(); else location.href = alvo; return T.abrindo; };
-  const projetos = () => go(T.aba), experiencia = () => go('#' + T.exp), fabrica = () => go(T.aba + '#' + T.fab);
+  const projetos = () => go(PAG.projetos), experiencia = () => go(PAG.exp), fabrica = () => go(CASE('filter-factory'));
   const cmds = {
     help: () => T.term.help,
     about: () => T.term.about,
     skills: () => T.term.skills,
     projects: projetos, projetos,
     experience: experiencia, experiencia, 'experiência': experiencia,
-    tutor: () => go(T.aba + '#tutor'),
+    tutor: () => go(CASE('stem-tutor')),
     factory: fabrica, fabrica, 'fábrica': fabrica,
     contact: () => { location.href = 'mailto:andersondiasss018@gmail.com'; return T.term.email; },
     'sudo hire-me': () => T.term.hire,

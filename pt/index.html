@@ -21,6 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23344ad4'/><path d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preload" href="../assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/paginas.css">
 <link rel="stylesheet" href="../assets/css/efeitos.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -35,6 +36,10 @@
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
   <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 5 6 6-6 6m9 1h7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
 </svg>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div id="flash" aria-hidden="true"></div>
@@ -46,12 +51,12 @@
     <nav id="menu" aria-label="Principal">
       <ul>
         <li><a href="projetos.html">Projetos</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
-        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="experiencia.html">Experiência</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <div class="lang" role="group" aria-label="Idioma"><a href="../" hreflang="en" lang="en" aria-label="View in English">EN</a><span class="on" aria-current="true">PT</span></div>
+    <div class="lang" role="group" aria-label="Idioma"><a href="../index.html" hreflang="en" lang="en" aria-label="View in English">EN</a><span class="on" aria-current="true">PT</span></div>
     <a class="btn cv-btn" href="../assets/curriculo-francisco-anderson.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span class="rotulo">Currículo</span></a>
   </div>
 </header>
@@ -100,88 +105,73 @@
   </div>
 </section>
 
-<section class="exp" id="experiencia">
+<section class="page-sec" id="trabalhos">
   <div class="wrap">
-    <h2>Experiência</h2>
-    <article class="job">
-      <div class="job-meta">
-        <p class="org">InvestSmartXP</p>
-        <p>Time de Performance &amp; BI</p>
-        <p>Desde maio de 2026, Rio de Janeiro</p>
-      </div>
-      <div class="job-body">
-        <h3>Estagiário de Dados &amp; BI</h3>
-        <p class="job-lead">Trabalho em todo o caminho do dado: pipelines no Microsoft Fabric, modelos e painéis no Power BI e, agora, os assistentes de IA que respondem sobre eles. Os projetos foram feitos em equipe.</p>
-        <ul class="ganhos">
-          <li><b>58% a menos no custo projetado do bot</b>Na simulação que fizemos, um sistema próprio de bots no WhatsApp custaria R$ 4,71 mil por mês, contra R$ 11,3 mil da plataforma contratada hoje. São cerca de R$ 79 mil por ano.</li>
-          <li><b>R$ 115 por mês de IA</b>Comparamos três modelos no mesmo volume de mensagens. Com o Claude Haiku 5.5, a IA é a menor parte da conta; o maior gasto é a API do WhatsApp, R$ 3,5 mil por mês nas três opções.</li>
-          <li><b>92 e-mails de metas sem trabalho manual</b>Uma rotina em Python lê os resultados no Power BI e envia a cada diretor o atingimento da campanha.</li>
-          <li><b>5 relatórios do Power BI no WhatsApp</b>O assistente responde por texto ou áudio, só com consultas de leitura e com cada número conferido.</li>
-          <li><b>128 medidas catalogadas</b>O chat dentro do relatório usa as medidas oficiais e mostra a cada pessoa só o que o acesso dela permite.</li>
-          <li><b>Power BI no Claude</b>O conector MCP foi entregue para teste interno, com o login de cada pessoa.</li>
-        </ul>
-      </div>
-    </article>
-    <figure class="custo scene" aria-labelledby="custo-t">
-        <figcaption>
-          <h4 id="custo-t">Cerca de R$ 79 mil a menos por ano, na simulação</h4>
-          <p>Quanto custaria por mês o sistema próprio de bots no WhatsApp, comparado à plataforma contratada hoje.</p>
-        </figcaption>
-        <ul class="legenda" aria-hidden="true"><li><i class="s1"></i>API do WhatsApp (Meta)</li><li><i class="s2"></i>Servidor na nuvem</li><li><i class="s3"></i>Modelo de IA</li></ul>
-        <ul class="pilhas" aria-hidden="true">
-          <li><span>Plataforma contratada hoje</span><div class="bar"><i class="s0" style="--w:100;--at:.2"></i></div><b class="num in" style="--at:.2" data-count="11.3" data-fmt="mil" data-dec="1" data-at=".2">R$ 11,3 mil</b><em></em></li>
-          <li><span>Sistema próprio + Claude Sonnet 5.5</span><div class="bar"><i class="s1" style="--w:31.1;--at:.45"></i><i class="s2" style="--w:9.56;--at:.7"></i><i class="s3" style="--w:20.35;--at:.9"></i></div><b class="num in" style="--at:.45" data-count="6.89" data-fmt="mil" data-dec="2" data-at=".45">R$ 6,89 mil</b><em class="in" style="--at:1.2">−39%</em></li>
-          <li><span>Sistema próprio + DeepSeek V4.1 Flash</span><div class="bar"><i class="s1" style="--w:31.1;--at:.65"></i><i class="s2" style="--w:9.56;--at:.9"></i><i class="s3" style="--w:2.29;--at:1.1"></i></div><b class="num in" style="--at:.65" data-count="4.85" data-fmt="mil" data-dec="2" data-at=".65">R$ 4,85 mil</b><em class="in" style="--at:1.4">−57%</em></li>
-          <li class="best"><span>Sistema próprio + Claude Haiku 5.5</span><div class="bar"><i class="s1" style="--w:31.1;--at:.85"></i><i class="s2" style="--w:9.56;--at:1.1"></i><i class="s3" style="--w:1.02;--at:1.3"></i></div><b class="num in" style="--at:.85" data-count="4.71" data-fmt="mil" data-dec="2" data-at=".85">R$ 4,71 mil</b><em class="in" style="--at:1.6">−58%</em></li>
-        </ul>
-        <table class="sr">
-          <caption>Custo mensal projetado, em reais</caption>
-          <thead><tr><th>Opção</th><th>API do WhatsApp (Meta)</th><th>Servidor na nuvem</th><th>Modelo de IA</th><th>Total por mês</th><th>Redução</th></tr></thead>
-          <tbody>
-            <tr><td>Plataforma contratada hoje</td><td>-</td><td>-</td><td>-</td><td>R$ 11.300,00</td><td>-</td></tr>
-            <tr><td>Sistema próprio + Claude Sonnet 5.5</td><td>R$ 3.514,56</td><td>R$ 1.080,62</td><td>R$ 2.299,78</td><td>R$ 6.894,95</td><td>39%</td></tr>
-            <tr><td>Sistema próprio + DeepSeek V4.1 Flash</td><td>R$ 3.514,56</td><td>R$ 1.080,62</td><td>R$ 258,38</td><td>R$ 4.853,55</td><td>57%</td></tr>
-            <tr><td>Sistema próprio + Claude Haiku 5.5</td><td>R$ 3.514,56</td><td>R$ 1.080,62</td><td>R$ 114,99</td><td>R$ 4.710,17</td><td>58%</td></tr>
-          </tbody>
-        </table>
-        <p class="insight">O modelo de IA é a menor parte da conta: R$ 115 por mês com o Claude Haiku 5.5. O maior custo é a API do WhatsApp, igual nas três opções.</p>
-        <p class="small">Simulação com o volume médio de mensagens de setembro a novembro de 2026 e as tabelas oficiais de preço. O fornecedor atual e os dados de clientes foram omitidos, por causa da LGPD e do sigilo da empresa.</p>
-      </figure>
-    <p class="links"><a href="projetos.html#estagio">Ver como cada projeto do estágio funciona</a></p>
+    <header class="sec-head">
+      <div><p class="eyebrow"><span class="idx">01</span>Projetos</p><h2>Projetos em destaque</h2></div>
+      <div class="sec-side"><p class="sec-sum">Dez projetos, dos assistentes do estágio aos jogos. Estes três são um bom começo.</p><a class="sec-link" href="projetos.html">Ver todos os projetos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </header>
+    <ul class="pgrid">
+      <li class="pcard" data-tags="internship ai powerbi python">
+        <a href="projetos/whatsapp-assistant.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/whatsapp-assistant.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Estágio / Python / DAX</span>
+            <h3 class="ptitle">Assistente de BI no WhatsApp</h3>
+            <span class="pdesc">Responde por texto ou áudio sobre cinco relatórios do Power BI, só com leitura e cada número conferido.</span>
+            <span class="pfoot"><span class="pstatus">Em desenvolvimento</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="internship ai powerbi">
+        <a href="projetos/power-bi-chat.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/power-bi-chat.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Estágio / Power BI / DAX</span>
+            <h3 class="ptitle">Chat dentro do Power BI</h3>
+            <span class="pdesc">Um chat dentro do relatório que roda cada consulta com o acesso de quem perguntou.</span>
+            <span class="pfoot"><span class="pstatus">Piloto</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="personal ai">
+        <a href="projetos/filter-factory.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/filter-factory.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Pessoal / Agentes de IA / PowerShell</span>
+            <h3 class="ptitle">Fábrica de filtros</h3>
+            <span class="pdesc">Agentes de IA que constroem, revisam e corrigem efeitos para o TikTok, com painel de controle.</span>
+            <span class="pfoot"><span class="pstatus">Pausado</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="about" id="sobre">
-  <div class="wrap cols">
+<section class="page-sec exp" id="experiencia">
+  <div class="wrap">
+    <header class="sec-head">
+      <div><p class="eyebrow"><span class="idx">02</span>Experiência</p><h2>Estagiário de Dados &amp; BI na InvestSmartXP</h2></div>
+      <div class="sec-side"><p class="sec-sum">Desde maio de 2026 no time de Performance &amp; BI, dos pipelines aos assistentes de IA.</p><a class="sec-link" href="experiencia.html">Ver a experiência completa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </header>
+    <ul class="ganhos tres">
+          <li><b>58% a menos no custo projetado do bot</b>Cerca de R$ 79 mil por ano na simulação de um sistema próprio de bots no WhatsApp.</li>
+          <li><b>92 e-mails de metas automáticos</b>Uma rotina em Python envia a cada diretor o atingimento da campanha.</li>
+          <li><b>5 relatórios do Power BI no WhatsApp</b>Respondidos por texto ou áudio, só com leitura e cada número conferido.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page-sec" id="sobre">
+  <div class="wrap about-teaser">
     <div class="foto"><img class="portrait" src="../assets/img/francisco.webp" width="400" height="400" loading="lazy" alt="Francisco Anderson de braços cruzados em um escritório"><span class="brilho" aria-hidden="true"></span></div>
     <div>
-      <h2>Sobre mim</h2>
-      <p class="intro">Comecei fazendo jogos no ensino técnico do NAVE Rio, onde dois deles foram premiados. Hoje estudo Análise e Desenvolvimento de Sistemas e trabalho com dados.</p>
-      <p>Fora do estágio, faço projetos próprios e trabalhos de desenvolvimento web e automação para clientes.</p>
-
-      <h3>Formação</h3>
-      <ul class="cv">
-        <li><span class="when">2026 a 2028</span><div><b>Análise e Desenvolvimento de Sistemas, Estácio</b><p>Conclusão prevista para 2028.</p></div></li>
-        <li><span class="when">2023 a 2025</span><div><b>Técnico em Produção de Jogos Digitais, CEJLL-NAVE Rio</b><p>Programação, design de jogos e trabalho em equipe.</p></div></li>
-      </ul>
-
-      <h3>Ferramentas</h3>
-      <ul class="cv">
-        <li><span class="when">BI</span><div>Power BI, DAX, TMDL, Power Query M, RLS, Excel</div></li>
-        <li><span class="when">Dados</span><div>Microsoft Fabric, PySpark, Delta Lake, SQL, Redshift, PostgreSQL</div></li>
-        <li><span class="when">IA</span><div>Agentes com LLM, MCP, skills, uso de ferramentas, orquestração</div></li>
-        <li><span class="when">Código</span><div>Python, JavaScript, TypeScript, React Native, GDScript, Git, Docker</div></li>
-      </ul>
-
-      <h3>Cursos</h3>
-      <ul class="cv">
-        <li><span class="when">Ago. 2026</span><div><b>Docker: Engenharia de Dados com Apache Spark</b><p>Udemy, 8,5 horas</p></div></li>
-        <li><span class="when">Jul. 2026</span><div><b>Dashboards Personalizados: Power BI + Figma</b><p>Udemy, 9 horas</p></div></li>
-        <li><span class="when">Abr. 2026</span><div><b>Python: ETL Avançado e Automação Web</b><p>Infinity Big Data, 10 horas</p></div></li>
-        <li><span class="when">Fev. 2026</span><div><b>SQL para Análise de Dados</b><p>Infinity Big Data, 20 horas</p></div></li>
-        <li><span class="when">Jan. 2026</span><div><b>JavaScript e TypeScript do Básico ao Avançado</b><p>Udemy, 146 horas</p></div></li>
-        <li><span class="when">2025</span><div><b>Jornada Python e Intensivo de Análise de Dados</b><p>Hashtag Treinamentos, 8 horas cada</p></div></li>
-      </ul>
+      <header class="sec-head">
+      <div><p class="eyebrow"><span class="idx">03</span>Sobre</p><h2>Sobre mim</h2></div>
+    </header>
+      <p class="intro">Comecei fazendo jogos no NAVE Rio, onde dois deles foram premiados. Hoje trabalho com dados e IA e estudo Análise e Desenvolvimento de Sistemas.</p>
+      <p><a class="sec-link" href="sobre.html">Mais sobre mim<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
   </div>
 </section>
@@ -214,5 +204,6 @@
 </footer>
 <script src="../assets/js/efeitos.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/paginas.js" defer></script>
 </body>
 </html>
