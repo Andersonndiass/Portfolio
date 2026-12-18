@@ -121,10 +121,10 @@
     play(team);
   }));
 
-  /* Filme da fábrica: toca só quando visível, com pausa manual e a pausa geral */
+  /* Filme da fábrica: toca só quando visível, com pausa manual */
   const film = $('#filme'), fb = $('#filme-btn');
   if (film && fb) {
-    let held = calm.matches || !!(fx && fx.parado()), seen = false;
+    let held = calm.matches, seen = false;
     const sync = () => { fb.textContent = film.paused ? T.tocar : T.pausar; };
     film.addEventListener('play', sync); film.addEventListener('pause', sync);
     fb.addEventListener('click', () => { if (film.paused) { held = false; film.play().catch(sync); } else { held = true; film.pause(); } });
@@ -132,10 +132,6 @@
       seen = e.isIntersecting;
       if (seen && !held) film.play().catch(sync); else if (!seen) film.pause();
     }, { threshold: .35 }).observe(film);
-    document.addEventListener('fx:movimento', e => {
-      held = e.detail.parado;
-      if (held) film.pause(); else if (seen) film.play().catch(sync);
-    });
     if (matchMedia('(max-width:760px)').matches && film.dataset.posterV) { film.poster = film.dataset.posterV; film.width = 1080; film.height = 1350; }
   }
 

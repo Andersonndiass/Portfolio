@@ -58,7 +58,7 @@ h3{font-size:clamp(30px,3.3vw,46px)}
 .lang a{color:var(--soft);transition:color .2s,background .2s}
 .lang a:hover{color:#fff;background:var(--night-2)}
 .lang .on{background:#2a3a5a;color:#fff}
-.top .lang+.movimento{margin-left:-16px}
+.top .lang+.btn{margin-left:-16px}
 
 /* Painel noturno */
 .night{background:var(--night);color:var(--fog)}
@@ -310,7 +310,7 @@ a.shot:hover img{transform:scale(1.025)}
   .top .wrap{min-height:64px;gap:12px}
   .burger{display:block}
   .lang{height:44px}
-  .top .lang+.movimento{margin-left:0}
+  .top .lang+.btn{margin-left:0}
   .top .cv-btn{width:44px;min-height:44px;padding:0;justify-content:center}
   .cv-btn .rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .js .top nav{position:absolute;left:0;right:0;top:100%;background:var(--night);border-bottom:1px solid #263349;padding:8px 20px 22px;display:none}
