@@ -47,3 +47,15 @@ Links antigos como `#projetos` ou `#fabrica` na página inicial abrem a aba Proj
 ## Créditos
 - Fonte Host Grotesk, licença SIL Open Font (`assets/fonts/`).
 - O orb adapta o efeito orb-sphere do taste-skill (licença MIT, © 2026 Leonxlnx), com crédito no início de `assets/js/efeitos.js`.
+
+## Páginas (dezembro de 2026) / Pages
+
+| Página | EN | PT |
+|---|---|---|
+| Início | `index.html` | `pt/index.html` |
+| Projetos (grade com filtro e busca) | `projects.html` | `pt/projetos.html` |
+| Um case por projeto | `projects/<slug>.html` | `pt/projetos/<slug>.html` |
+| Experiência (capítulos) | `experience.html` | `pt/experiencia.html` |
+| Sobre (inventário de skills) | `about.html` | `pt/sobre.html` |
+
+Estilos das páginas novas em `assets/css/paginas.css`; filtro, capítulos, inventário e ilustrações dos capítulos em `assets/js/paginas.js`. As miniaturas ficam em `assets/img/thumbs/`.

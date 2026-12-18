@@ -21,6 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23344ad4'/><path d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preload" href="../assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/paginas.css">
 <link rel="stylesheet" href="../assets/css/efeitos.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -35,6 +36,10 @@
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
   <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 5 6 6-6 6m9 1h7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
 </svg>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div id="flash" aria-hidden="true"></div>
@@ -46,8 +51,8 @@
     <nav id="menu" aria-label="Principal">
       <ul>
         <li><a href="projetos.html" aria-current="page">Projetos</a></li>
-        <li><a href="index.html#experiencia">Experiência</a></li>
-        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="experiencia.html">Experiência</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -60,268 +65,143 @@
 <section class="hero night pagina" id="inicio">
   <canvas class="rede" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1><span class="w" style="--i:0">Projetos</span></h1>
-    <p class="hero-lead sobe" style="--d:.3s">O que cada projeto fez e como funciona, com demonstrações. Os do estágio aparecem em versão anônima, por causa da LGPD e do sigilo da empresa, e foram feitos em equipe.</p>
-    <nav class="indice sobe" style="--d:.5s" aria-label="Projetos desta página">
-      <div>
-        <p class="grupo">No estágio</p>
-        <ul>
-          <li><a href="#whatsapp"><b>Assistente de BI no WhatsApp</b><span>Responde por texto ou áudio sobre cinco relatórios do Power BI.</span></a></li>
-          <li><a href="#power-bi"><b>Chat dentro do Power BI</b><span>Responde dentro do relatório, com o acesso de cada pessoa.</span></a></li>
-          <li><a href="#mcp"><b>Power BI conectado ao Claude</b><span>Perguntas aos modelos em uma conversa, com o login de cada um.</span></a></li>
-          <li><a href="#automacao"><b>Automação e engenharia de dados</b><span>92 e-mails de metas automáticos, pipelines e painéis.</span></a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="grupo">Pessoais</p>
-        <ul>
-          <li><a href="#fabrica"><b>Fábrica de filtros</b><span>Agentes que constroem, testam e corrigem efeitos para o TikTok.</span></a></li>
-          <li><a href="#tutor"><b>Tutor de exatas</b><span>Tutor dentro da IA do aluno, com correção feita por código.</span></a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="grupo">Jogos, apps e outros</p>
-        <ul>
-          <li><a href="#jogos-e-apps"><b>Somniphobia, Pet Match e mais</b><span>Jogos premiados, app de adoção, painel público e um CRM sob medida.</span></a></li>
-        </ul>
-      </div>
-    </nav>
+    <p class="eyebrow sobe" style="--d:.05s">Projetos e estudos de caso</p>
+    <h1><span class="w" style="--i:0">Assistentes</span> <span class="w" style="--i:1">de</span> <span class="w" style="--i:2">IA,</span> <span class="w" style="--i:3">produtos</span> <span class="w" style="--i:4">de</span> <span class="w" style="--i:5">dados</span> <span class="w" style="--i:6">e</span> <span class="w" style="--i:7">jogos</span></h1>
+    <p class="hero-lead sobe" style="--d:.3s">Cada case mostra o problema, o que foi construído, as decisões técnicas e os resultados. Os projetos do estágio aparecem em versão anônima, por causa da LGPD e do sigilo da empresa.</p>
+    <div class="leituras sobe" style="--d:.5s"><div><b>10</b><span>projetos</span></div><div><b>4</b><span>do estágio</span></div><div><b>5</b><span>com IA</span></div><div><b>5</b><span>com Power BI</span></div></div>
   </div>
 </section>
 
-<div class="work" id="estagio">
+<section class="page-sec" id="todos">
   <div class="wrap">
-    <h2>No estágio</h2>
-    <p>Projetos do time de Performance &amp; BI. Nomes, clientes e números das demonstrações são fictícios. Os valores reais da simulação de custo estão na <a href="index.html#experiencia">Experiência</a>.</p>
+    <div class="filtros" role="search">
+      <div class="fchips" role="group" aria-label="Filtrar por área"><button class="fchip" type="button" data-f="all" aria-pressed="true">Todos<span class="n">10</span></button><button class="fchip" type="button" data-f="internship" aria-pressed="false">Estágio<span class="n">4</span></button><button class="fchip" type="button" data-f="personal" aria-pressed="false">Pessoais<span class="n">3</span></button><button class="fchip" type="button" data-f="ai" aria-pressed="false">IA<span class="n">5</span></button><button class="fchip" type="button" data-f="powerbi" aria-pressed="false">Power BI<span class="n">5</span></button><button class="fchip" type="button" data-f="python" aria-pressed="false">Python<span class="n">2</span></button><button class="fchip" type="button" data-f="games" aria-pressed="false">Jogos e apps<span class="n">3</span></button></div>
+      <label class="busca"><span>Buscar projetos</span><input type="search" placeholder="Projeto ou tecnologia" autocomplete="off"></label>
+      <p class="contagem" aria-live="polite">10 projetos</p>
+    </div>
+    <ul class="pgrid" id="grid">
+      <li class="pcard" data-tags="internship ai powerbi python">
+        <a href="projetos/whatsapp-assistant.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/whatsapp-assistant.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Estágio / Python / DAX</span>
+            <h2 class="ptitle">Assistente de BI no WhatsApp</h2>
+            <span class="pdesc">Responde por texto ou áudio sobre cinco relatórios do Power BI, só com leitura e cada número conferido.</span>
+            <span class="pfoot"><span class="pstatus">Em desenvolvimento</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="internship ai powerbi">
+        <a href="projetos/power-bi-chat.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/power-bi-chat.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Estágio / Power BI / DAX</span>
+            <h2 class="ptitle">Chat dentro do Power BI</h2>
+            <span class="pdesc">Um chat dentro do relatório que roda cada consulta com o acesso de quem perguntou.</span>
+            <span class="pfoot"><span class="pstatus">Piloto</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="internship ai powerbi">
+        <a href="projetos/power-bi-mcp.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/power-bi-mcp.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Estágio / MCP / Entra ID</span>
+            <h2 class="ptitle">Power BI conectado ao Claude</h2>
+            <span class="pdesc">Consultas aos modelos do Power BI pelo Claude, com o login Microsoft de cada pessoa.</span>
+            <span class="pfoot"><span class="pstatus">Teste interno</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="internship powerbi python">
+        <a href="projetos/data-automation.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/data-automation.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Estágio / PySpark / TMDL</span>
+            <h2 class="ptitle">Automação e engenharia de dados</h2>
+            <span class="pdesc">92 e-mails de metas automáticos, pipelines no Fabric, monitor de lakehouses e modelos semânticos.</span>
+            <span class="pfoot"><span class="pstatus">Entregue</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="personal ai">
+        <a href="projetos/filter-factory.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/filter-factory.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Pessoal / Agentes de IA / PowerShell</span>
+            <h2 class="ptitle">Fábrica de filtros</h2>
+            <span class="pdesc">Agentes de IA que constroem, revisam e corrigem efeitos para o TikTok, com painel de controle.</span>
+            <span class="pfoot"><span class="pstatus">Pausado</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="personal ai">
+        <a href="projetos/stem-tutor.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/stem-tutor.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Pessoal / MCP / Next.js</span>
+            <h2 class="ptitle">Tutor de exatas</h2>
+            <span class="pdesc">Um tutor dentro da IA do aluno, por MCP, com correção feita por código.</span>
+            <span class="pfoot"><span class="pstatus">Em desenvolvimento</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="personal powerbi">
+        <a href="projetos/northeast-dashboard.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/northeast-dashboard.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Pessoal / Power BI / SQL</span>
+            <h2 class="ptitle">Municípios do Nordeste</h2>
+            <span class="pdesc">Painel público com indicadores socioeconômicos de 1.794 municípios em nove estados.</span>
+            <span class="pfoot"><span class="pstatus">Publicado</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="games">
+        <a href="projetos/somniphobia.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/somniphobia.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Jogo / Godot</span>
+            <h2 class="ptitle">Somniphobia</h2>
+            <span class="pdesc">Terror no estilo PS1 feito em Godot com um colega. Melhor Jogo da Turma no NAVE Rio, 2025.</span>
+            <span class="pfoot"><span class="pstatus">Prêmio 2025</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="games">
+        <a href="projetos/scribe-of-the-damned.html">
+          <span class="pthumb pixel"><img src="../assets/img/thumbs/pt/scribe-of-the-damned.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">Jogo / Godot 4 / GUT</span>
+            <h2 class="ptitle">Scribe of the Damned</h2>
+            <span class="pdesc">Roguelite em pixel art em que palavras em latim viram milagres. 618 testes automatizados.</span>
+            <span class="pfoot"><span class="pstatus">Em desenvolvimento</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+      <li class="pcard" data-tags="games">
+        <a href="projetos/pet-match.html">
+          <span class="pthumb"><img src="../assets/img/thumbs/pt/pet-match.webp" alt="" loading="lazy" width="960" height="600"></span>
+          <span class="pbody">
+            <span class="ppath">App / React Native / Supabase</span>
+            <h2 class="ptitle">Pet Match</h2>
+            <span class="pdesc">App que combina pets e adotantes com um deslize. React Native e Supabase.</span>
+            <span class="pfoot"><span class="pstatus">Protótipo</span><span class="pgo">Ver case<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </li>
+    </ul>
+    <p class="vazio" hidden>Nenhum projeto corresponde à busca. <button type="button">Limpar filtros</button></p>
   </div>
+</section>
 
-  <section class="case" id="whatsapp">
-    <div class="wrap split">
-      <div class="text">
-        <h3>Assistente de BI no WhatsApp</h3>
-        <div class="selo">Projeto do estágio, em versão anônima</div>
-        <p>A pessoa pergunta por texto ou áudio e recebe o número na conversa, sem abrir o relatório.</p>
-        <h4 class="feito-t">O que fez</h4>
-        <ul class="facts">
-          <li><b>Cinco relatórios do Power BI.</b> Escolhe sozinho entre os dois principais; os outros três só abrem para quem tem permissão.</li>
-          <li><b>A IA escreve, o código decide.</b> Só consultas de leitura passam, e quem escolhe o relatório consultado é o código.</li>
-          <li><b>Nenhum número sem origem.</b> Todo valor, percentual e nome da resposta é conferido contra a consulta. Se algo não bate, a resposta volta para a IA.</li>
-          <li><b>Protegido contra abuso.</b> Barra pedidos de escrita e tentativas de mudar as regras, com limite de 20 perguntas a cada 5 minutos.</li>
-          <li><b>Áudio de até 3 minutos, transcrito localmente.</b> A gravação não vai para serviços de transcrição de terceiros.</li>
-        </ul>
-        <p class="stack">Python, Power BI, DAX, LLM, Whisper, WhatsApp Cloud API, Cloudflare Workers</p>
-      </div>
-      <figure class="panel scene" aria-label="Simulação de conversa com o assistente de BI">
-        <div class="chat">
-          <div class="me voice in"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span class="bars" aria-hidden="true"><i style="height:8px;--j:0"></i><i style="height:16px;--j:1"></i><i style="height:24px;--j:2"></i><i style="height:14px;--j:3"></i><i style="height:27px;--j:4"></i><i style="height:20px;--j:5"></i><i style="height:10px;--j:6"></i><i style="height:22px;--j:7"></i><i style="height:28px;--j:8"></i><i style="height:17px;--j:9"></i><i style="height:12px;--j:10"></i><i style="height:21px;--j:11"></i><i style="height:9px;--j:12"></i><i style="height:15px;--j:13"></i><i style="height:7px;--j:14"></i></span>0:04</div>
-          <div class="me in" style="--at:.5">Quanto a filial Centro faturou em setembro?</div>
-          <ul class="trace">
-            <li class="in" style="--at:1.1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consulta validada, somente leitura</li>
-            <li class="in" style="--at:1.6"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Valor conferido com o resultado</li>
-          </ul>
-          <div class="bot box in" style="--at:1.9"><span class="typing" style="--a:1.9;--b:2.7" aria-hidden="true"><i></i><i></i><i></i></span><div class="msg in" style="--at:2.75">A filial Centro faturou<strong class="num" data-count="412300" data-fmt="brl" data-at="2.75">R$ 412.300,00</strong>em setembro de 2026, mês já fechado.</div></div>
-          <div class="replies in" style="--at:3.4" aria-hidden="true"><span>Comparar com agosto</span><span>Ver por produto</span></div>
-        </div>
-        <div class="panel-foot"><span class="small">Simulação com dados fictícios</span><button class="again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Repetir</button></div>
-      </figure>
-    </div>
-  </section>
-
-  <section class="case" id="power-bi">
-    <div class="wrap">
-      <div class="split topo">
-        <div class="text">
-          <h3>Chat dentro do Power BI</h3>
-          <div class="selo">Projeto do estágio, em versão anônima</div>
-          <p>Um visual personalizado responde perguntas sobre o próprio relatório, em texto, tabela, gráfico ou Excel.</p>
-        </div>
-        <div class="text">
-          <h4 class="feito-t">O que fez</h4>
-          <ul class="facts">
-            <li><b>Cada pessoa vê só o que pode.</b> A consulta roda com o acesso de quem perguntou, do recorte individual à diretoria.</li>
-            <li><b>Catálogo de 128 medidas.</b> Cada uma é classificada como fluxo, estoque ou taxa, o que evita somar percentuais ou saldos de meses diferentes.</li>
-            <li><b>Resposta com origem.</b> O servidor confere se os números saíram da consulta e avisa quando o dado está defasado.</li>
-          </ul>
-          <p class="stack">Power BI Custom Visuals, DAX, RLS, LLM, Cloudflare Workers</p>
-        </div>
-      </div>
-      <figure class="panel report scene" aria-label="Simulação de relatório com chat integrado">
-        <div class="box">
-          <h4>Faturamento por filial, setembro de 2026</h4>
-          <ul class="bars-h">
-            <li><span>Norte</span><i style="--v:100;--at:1.7"></i><b class="num in" style="--at:1.7" data-count="518" data-fmt="mil" data-at="1.7" data-dur="1">R$ 518 mil</b></li>
-            <li><span>Centro</span><i style="--v:80;--at:1.8"></i><b class="num in" style="--at:1.8" data-count="412" data-fmt="mil" data-at="1.8" data-dur="1">R$ 412 mil</b></li>
-            <li><span>Sul</span><i style="--v:67;--at:1.9"></i><b class="num in" style="--at:1.9" data-count="347" data-fmt="mil" data-at="1.9" data-dur="1">R$ 347 mil</b></li>
-            <li><span>Leste</span><i style="--v:50;--at:2"></i><b class="num in" style="--at:2" data-count="259" data-fmt="mil" data-at="2" data-dur="1">R$ 259 mil</b></li>
-            <li><span>Oeste</span><i style="--v:36;--at:2.1"></i><b class="num in" style="--at:2.1" data-count="186" data-fmt="mil" data-at="2.1" data-dur="1">R$ 186 mil</b></li>
-          </ul>
-          <div class="panel-foot"><span class="small">Simulação com dados fictícios</span><button class="again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Repetir</button></div>
-        </div>
-        <div class="chat">
-          <div class="me in">Faturamento por filial em setembro</div>
-          <div class="code box in" style="--at:.7"><pre data-type data-at=".85" data-speed="9">EVALUATE
-SUMMARIZECOLUMNS(
-  filial[nome],
-  TREATAS({<em>"2026-09"</em>},
-    calendario[mes]),
-  <em>"Faturamento"</em>, [faturamento]
-)</pre></div>
-          <div class="bot box in" style="--at:2.6">Norte lidera com R$ 518 mil. As cinco filiais somam R$ 1,72 milhão no mês.</div>
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <section class="case" id="mcp">
-    <div class="wrap split flip">
-      <div class="text">
-        <h3>Power BI conectado ao Claude</h3>
-        <div class="selo">Projeto do estágio, em versão anônima</div>
-        <p>Um conector MCP permite perguntar aos modelos do Power BI em uma conversa, sem exportar planilhas.</p>
-        <h4 class="feito-t">O que fez</h4>
-        <ul class="facts">
-          <li><b>Login de cada pessoa.</b> Cada um entra com a própria conta Microsoft e só vê os dados que já podia ver.</li>
-          <li><b>Uma skill com as regras.</b> Escrevi uma skill que diz à IA qual modelo consultar, proíbe edições e exige aviso quando o dado está defasado.</li>
-          <li><b>Situação:</b> entregue para teste interno. A liberação para toda a empresa depende da TI.</li>
-        </ul>
-        <p class="stack">MCP, Microsoft Fabric, Entra ID, Claude, GitHub</p>
-      </div>
-      <figure class="panel scene" aria-label="Simulação de uso de ferramentas via MCP">
-        <p class="ask in">Como está a captação deste mês em relação à meta?</p>
-        <ul class="steps box">
-          <li class="in" style="--at:.5"><span>Entrar com a conta da pessoa<br><code>login Microsoft</code></span><span class="state"><i class="spin" style="--a:0.65;--b:1" aria-hidden="true"></i><span class="done in" style="--at:1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Acesso confirmado</span></span></li>
-          <li class="in" style="--at:1.3"><span>Escolher o modelo<br><code>regras da skill</code></span><span class="state"><i class="spin" style="--a:1.45;--b:1.8" aria-hidden="true"></i><span class="done in" style="--at:1.8"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Modelo de metas</span></span></li>
-          <li class="in" style="--at:2.1"><span>Checar a atualização<br><code>histórico do modelo</code></span><span class="state"><i class="spin" style="--a:2.25;--b:2.6" aria-hidden="true"></i><span class="done in" style="--at:2.6"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Atualizado hoje, 7h</span></span></li>
-        </ul>
-        <div class="result in" style="--at:3.1">A captação está em <b class="num" data-count="74" data-fmt="pct" data-at="3.1" data-dur=".9">74%</b> da meta, com dados até ontem.</div>
-        <div class="panel-foot"><span class="small">Simulação com dados fictícios</span><button class="again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Repetir</button></div>
-      </figure>
-    </div>
-  </section>
-
-  <section class="case" id="automacao">
-    <div class="wrap split">
-      <div class="text">
-        <h3>Automação e engenharia de dados</h3>
-        <div class="selo">Projeto do estágio, em versão anônima</div>
-        <p>Rotinas e pipelines que tiram trabalho manual do time e alimentam os painéis.</p>
-        <h4 class="feito-t">O que fez</h4>
-        <ul class="facts">
-          <li><b>92 e-mails de metas automáticos.</b> Uma rotina em Python lê os resultados no Power BI e envia a cada diretor o atingimento da campanha. Antes, era tudo manual.</li>
-          <li><b>Pipelines no Microsoft Fabric:</b> notebooks PySpark em camadas Bronze, Silver e Gold para dados de CRM.</li>
-          <li><b>Monitor de lakehouses:</b> coleta modelos, fluxos, notebooks e pipelines pelas APIs do Power BI e do Fabric.</li>
-          <li><b>Painel de metas 2026:</b> indicadores em DAX, com acesso por diretor, líder e analista.</li>
-          <li><b>Rankings de campanhas:</b> modelo semântico escrito em TMDL.</li>
-        </ul>
-        <p class="stack">Python, PySpark, Delta Lake, DAX, Power Query M, TMDL, Power Automate</p>
-      </div>
-      <figure class="panel scene" aria-label="Ilustração da rotina de e-mails de metas">
-        <div class="term box">
-          <div class="term-top"><svg class="icon" aria-hidden="true"><use href="#i-term"/></svg>Rotina de metas</div>
-          <ul class="log">
-            <li class="cmd in">$ python envio_metas.py</li>
-            <li class="in" style="--at:.6">Lendo metas no Power BI <b>ok</b></li>
-            <li class="in" style="--at:1.2">Calculando atingimento <b>ok</b></li>
-            <li class="in" style="--at:1.8">Montando mensagens <b class="num" data-count="92" data-at="1.8" data-dur=".5">92</b></li>
-            <li class="in" style="--at:2.4">Enviando <b class="num" data-count="92" data-fmt="de" data-of="92" data-at="2.4" data-dur=".55">92 de 92</b></li>
-            <li class="track" aria-hidden="true"><span></span></li>
-            <li class="ok in" style="--at:3">Envio concluído</li>
-          </ul>
-        </div>
-        <div class="panel-foot"><span class="small">Ilustração da rotina</span><button class="again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Repetir</button></div>
-      </figure>
-    </div>
-  </section>
-</div>
-
-<div class="work" id="pessoais">
+<section class="page-sec" id="outros">
   <div class="wrap">
-    <h2>Projetos pessoais</h2>
-    <p>Feitos por conta própria, fora do estágio.</p>
-  </div>
-
-  <section class="factory night dots" id="fabrica">
-    <div class="wrap">
-      <div class="head">
-        <h3>Fábrica de filtros: agentes que constroem, testam e corrigem</h3>
-        <p>Projeto pessoal. Um painel de desktop comanda um orquestrador em PowerShell, e agentes de IA montam efeitos para o TikTok no Effect House. Publicar continua sendo decisão minha.</p>
-      </div>
-      <div class="film">
-        <video id="filme" muted loop playsinline preload="none" width="1920" height="1080" poster="../assets/video/fabrica.jpg" data-poster-v="../assets/video/fabrica-vertical.jpg" aria-label="Animação: cartões de filtros passam por fila, construção, revisão e chegam prontos para teste. Um deles é reprovado, volta e é aprovado.">
-          <source src="../assets/video/fabrica-vertical.mp4" type="video/mp4" media="(max-width:760px)">
-          <source src="../assets/video/fabrica.mp4" type="video/mp4">
-        </video>
-        <button class="btn" type="button" id="filme-btn">Reproduzir</button>
-      </div>
-      <dl class="roles">
-        <div><dt>Coordenador</dt><dd>Faz a revisão de qualidade, registra aprovado ou reprovado e corrige.</dd></div>
-        <div><dt>Construtores</dt><dd>Montam cada filtro. Podem ser Codex, Gemini ou OpenCode.</dd></div>
-        <div><dt>Auxiliar</dt><dd>Cuida das tarefas menores com modelos gratuitos.</dd></div>
-        <div><dt>Painel</dt><dd>Quadro de etapas, registro ao vivo e consumo de tokens por agente.</dd></div>
-      </dl>
-      <p class="stack">PowerShell, Node.js, Claude Code, Codex, Gemini, OpenCode, MCP, Effect House</p>
-    </div>
-  </section>
-
-  <section class="case" id="tutor">
-    <div class="wrap split flip">
-      <div class="text">
-        <h3>Tutor de exatas</h3>
-        <p>Um tutor para alunos de faculdade que funciona dentro da IA que eles já usam, por MCP.</p>
-        <h4 class="feito-t">O que faz</h4>
-        <ul class="facts">
-          <li><b>A IA conversa e explica.</b> Trilha, material com fonte, exercícios e progresso vêm do servidor.</li>
-          <li><b>Correção exata.</b> O gabarito nunca vai para o modelo: quem corrige é o código, como neste exemplo.</li>
-          <li><b>Situação:</b> em desenvolvimento. O lançamento começa por exatas da faculdade.</li>
-        </ul>
-        <p class="stack">Next.js, Supabase, MCP, OAuth, Vercel</p>
-      </div>
-      <div class="panel" id="quiz">
-        <p class="quiz-q">Qual é a derivada de <span class="math">f(x) = 2x³ + 3x</span>?</p>
-        <div class="opts" role="group" aria-label="Alternativas">
-          <button class="opt" type="button" data-v="a"><span class="math">6x² + 3x</span><span></span></button>
-          <button class="opt" type="button" data-v="b"><span class="math">6x² + 3</span><span></span></button>
-          <button class="opt" type="button" data-v="c"><span class="math">2x² + 3</span><span></span></button>
-        </div>
-        <div class="result feedback" aria-live="polite" id="quiz-r">Escolha uma alternativa. A correção é feita por código, sem IA.</div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<section class="more" id="jogos-e-apps">
-  <div class="wrap">
-    <h2>Jogos, apps e outros trabalhos</h2>
-    <div class="gallery">
-      <article class="g-wide">
-        <a class="shot" href="https://github.com/Andersonndiass/Somniphobia" target="_blank" rel="noopener"><img src="../assets/img/somniphobia.webp" width="1147" height="641" loading="lazy" alt="Tela inicial do jogo Somniphobia, um quarto escuro com uma cama iluminada"></a>
-        <h3>Somniphobia</h3>
-        <p>Terror em low-poly inspirado no PS1. Um aluno tenta acordar de um pesadelo dentro da própria escola. Melhor Jogo da Turma no NAVE Rio, 2025.</p>
-        <p class="links"><a href="https://github.com/Andersonndiass/Somniphobia" target="_blank" rel="noopener">Ver Somniphobia no GitHub</a></p>
-      </article>
-      <article class="g-tall">
-        <a class="shot phones" href="https://snack.expo.dev/@francisco0/petmatch" target="_blank" rel="noopener"><img src="../assets/img/petmatch-main.webp" width="480" height="1057" loading="lazy" alt="Tela do Pet Match com o perfil do cachorro Thor"><img src="../assets/img/petmatch-menu.webp" width="480" height="1053" loading="lazy" alt="Menu do aplicativo Pet Match"></a>
-        <h3>Pet Match</h3>
-        <p>Aplicativo que aproxima quem doa e quem quer adotar um animal, com login, perfis e combinação por deslize.</p>
-        <p class="links"><a href="https://snack.expo.dev/@francisco0/petmatch" target="_blank" rel="noopener">Abrir o protótipo</a><a href="https://github.com/Andersonndiass/Pet-Match" target="_blank" rel="noopener">Ver Pet Match no GitHub</a></p>
-      </article>
-      <article class="g-half">
-        <a class="shot pixel" href="https://github.com/Andersonndiass/scribe_of_the_damned" target="_blank" rel="noopener"><img src="../assets/img/scribe.webp" width="1280" height="720" loading="lazy" alt="Arte em pixel do jogo: um monge copista diante do chefe Asmodeus em uma página de pergaminho"></a>
-        <h3>Scribe of the Damned</h3>
-        <p>Roguelite em pixel art: um monge preso em um códice escreve palavras em latim para sobreviver. Dois capítulos construídos, com testes automatizados. Em desenvolvimento.</p>
-        <p class="links"><a href="https://github.com/Andersonndiass/scribe_of_the_damned" target="_blank" rel="noopener">Ver Scribe no GitHub</a></p>
-      </article>
-      <article class="g-half">
-        <div class="embed"><iframe title="Painel Municípios do Nordeste" src="https://app.powerbi.com/view?r=eyJrIjoiMThiMzVlOWEtMmExMi00NWZhLWIzNTQtNTQ2MTEyMTg0YWMzIiwidCI6ImYwMDNhMDVhLTNlYjQtNDQ3OC04ZDhlLTFiZmQ4YWYzYTcxMiJ9" loading="lazy" allowfullscreen></iframe></div>
-        <h3>Municípios do Nordeste</h3>
-        <p>Painel público em Power BI com indicadores socioeconômicos por município, mapa e filtros dinâmicos. Feito com SQL e DAX em 2025.</p>
-        <p class="links"><a href="https://app.powerbi.com/view?r=eyJrIjoiMThiMzVlOWEtMmExMi00NWZhLWIzNTQtNTQ2MTEyMTg0YWMzIiwidCI6ImYwMDNhMDVhLTNlYjQtNDQ3OC04ZDhlLTFiZmQ4YWYzYTcxMiJ9" target="_blank" rel="noopener">Abrir o painel em outra aba</a></p>
-      </article>
-      <ul class="list">
-        <li><b>Master Mouse</b><span>Roguelike em Godot sobre um rato que enfrenta cozinheiros. Melhor Jogo do 2º Ano no NAVE Rio, 2024.</span></li>
-        <li><b>CRM sob medida</b><span>Trabalho freelance para uma empresa de brindes corporativos, primeiro módulo de um ERP. Supabase, PostgreSQL e Vercel.</span></li>
-      </ul>
-    </div>
+    <header class="sec-head">
+      <div><p class="eyebrow"><span class="idx">01</span>Mais</p><h2>Outros trabalhos</h2></div>
+      <div class="sec-side"><p class="sec-sum">Projetos menores, sem página de case.</p></div>
+    </header>
+    <ul class="list solo"><li><b>Master Mouse</b><span>Roguelike em Godot sobre um rato que enfrenta cozinheiros. Melhor Jogo do 2º Ano no NAVE Rio, 2024.</span></li><li><b>CRM sob medida</b><span>Trabalho freelance para uma empresa de brindes corporativos, primeiro módulo de um ERP. Supabase, PostgreSQL e Vercel.</span></li></ul>
   </div>
 </section>
 </main>
@@ -344,5 +224,6 @@ SUMMARIZECOLUMNS(
 </footer>
 <script src="../assets/js/efeitos.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/paginas.js" defer></script>
 </body>
 </html>
