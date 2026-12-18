@@ -1,0 +1,196 @@
+/* Efeitos especiais do portfólio.
+   Com movimento reduzido, tudo descansa no estado final (ver o fim do arquivo). */
+
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ang { to { --ang: 360deg; } }
+@keyframes aparece { to { opacity: 1; } }
+@keyframes some { to { opacity: 0; } }
+
+/* Flash de tela: reboot e alerta do terminal */
+#flash { position: fixed; inset: 0; z-index: 100; background: #05070d; opacity: 0; pointer-events: none; }
+
+/* Barra de leitura e link da seção atual */
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--peri), var(--mint)); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.top li a { position: relative; }
+.top li a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; border-radius: 2px; background: var(--mint); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.top li a[aria-current] { color: #fff; }
+.top li a[aria-current]::after { transform: scaleX(1); }
+
+/* Abertura: rede viva ao fundo e entrada em sequência */
+.hero { position: relative; isolation: isolate; }
+.hero .wrap { position: relative; z-index: 1; }
+.rede { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; animation: aparece 1.8s ease .3s forwards;
+  -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.3), #000 58%); mask: linear-gradient(90deg, rgba(0,0,0,.3), #000 58%); }
+.hero h1 .w { display: inline-block; animation: palavra .9s var(--ease) calc(.12s + var(--i) * .055s) both; }
+@keyframes palavra { from { opacity: 0; filter: blur(10px); transform: translateY(.3em); } }
+.sobe { animation: sobe .9s var(--ease) var(--d, 0s) both; }
+@keyframes sobe { from { opacity: 0; transform: translateY(14px); } }
+.nome { white-space: nowrap; }
+.dw { display: inline-block; white-space: pre; overflow-x: clip; overflow-clip-margin: 2px; }
+
+/* Equipe de agentes: orb no centro, pulsos nos fios, nós que acendem */
+.graph .orb { position: absolute; left: 50%; top: 47%; translate: -50% -50%; width: 240px; height: 240px; z-index: 0; pointer-events: none; opacity: 0; scale: .55; animation: orbe 1.6s var(--ease) .45s forwards; }
+@keyframes orbe { to { opacity: 1; scale: 1; } }
+.graph .orb canvas { display: block; width: 100%; height: 100%; }
+.orb.css::before { content: ""; position: absolute; inset: 21%; border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 46%, #121f41 8%, #253964 48%, transparent 65%), conic-gradient(from 28deg, #74ecd2, #546fff, #bfadff, #385da8, #74ecd2);
+  box-shadow: inset 2px 3px 14px #c2faff77, inset 0 -5px 16px #365eed66, 0 0 44px #687fff55; animation: gira 18s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.graph > svg { z-index: 1; }
+.graph .pulsos { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.node { z-index: 3; }
+.node i { transition: box-shadow .6s var(--ease), border-color .6s, transform .6s var(--ease); }
+.node i.hit { border-color: var(--mint); transform: scale(1.1); transition-duration: .12s;
+  box-shadow: 0 0 0 7px #141e31, 0 0 30px 6px color-mix(in srgb, var(--mint) 55%, transparent); }
+.node i.hit2 { border-color: color-mix(in srgb, var(--mint) 55%, #516896); transition-duration: .12s;
+  box-shadow: 0 0 0 7px #141e31, 0 0 18px 2px color-mix(in srgb, var(--mint) 30%, transparent); }
+.js .scene .node { opacity: 0; scale: .7; }
+.js .scene.play .node { animation: pop .8s var(--ease) calc(var(--at, 0) * 1s) forwards; }
+@keyframes pop { to { opacity: 1; scale: 1; } }
+.js .scene.play .wires { animation-duration: 1.3s; }
+
+/* Resposta: status com brilho e borda de luz enquanto os agentes trabalham */
+.answer { position: relative; }
+.answer > p { margin: 0; }
+.answer .status { position: absolute; left: 20px; right: 20px; top: 18px; margin: 0; font-weight: 500; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(90deg, var(--soft) 0 35%, #fff 50%, var(--soft) 65% 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.answer.working .status { opacity: 1; animation: lampejo 1.6s linear infinite; }
+.answer.writing .status { opacity: 0; transition-duration: .18s; }
+@keyframes lampejo { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.answer [data-link] { transition: opacity .4s, visibility .4s; }
+.answer.working [data-link] { opacity: 0; visibility: hidden; }
+.answer::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: conic-gradient(from var(--ang), transparent 0 68%, var(--mint) 84%, #fff 92%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.answer.working::before { opacity: 1; animation: ang 2.2s linear infinite; }
+
+/* Luz que segue o cursor nas áreas escuras, com os pontos acendendo perto dele */
+.night { --mx: -999px; --my: -999px; }
+.night::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(460px circle at var(--mx) var(--my), color-mix(in srgb, var(--mint) 9%, transparent), transparent 65%), radial-gradient(#cfe0ff 1.1px, transparent 1.5px) center / 18px 18px;
+  -webkit-mask: radial-gradient(300px circle at var(--mx) var(--my), #000, transparent 75%); mask: radial-gradient(300px circle at var(--mx) var(--my), #000, transparent 75%); }
+.night.lit::after { opacity: .8; }
+.hero::after { background: radial-gradient(520px circle at var(--mx) var(--my), color-mix(in srgb, var(--mint) 8%, transparent), transparent 65%); -webkit-mask: none; mask: none; }
+
+/* Painéis das cenas: brilho e borda iluminada sob o cursor */
+.panel { isolation: isolate; --px: -999px; --py: -999px; }
+.panel::before, .panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .45s; }
+.panel::after { z-index: -1; background: radial-gradient(440px circle at var(--px) var(--py), color-mix(in srgb, var(--peri) 20%, transparent), transparent 62%); }
+.panel::before { z-index: 2; padding: 1px; padding: 1.5px; background: radial-gradient(340px circle at var(--px) var(--py), var(--mint), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.panel.lit::before, .panel.lit::after { opacity: 1; }
+
+/* Selo dos projetos do estágio */
+.selo { display: inline-flex; margin-top: 16px; padding: 5px 12px; border-radius: 999px; background: var(--tint); color: #2c40bb; font-size: 14px; font-weight: 600; line-height: 1.3; }
+
+/* Conversa no WhatsApp: onda do áudio e "digitando" */
+.js .scene.play .voice .bars i { animation: onda .42s ease-in-out calc(var(--j, 0) * .035s) 4 alternate; }
+@keyframes onda { to { transform: scaleY(.35); } }
+.bot { position: relative; }
+.typing { position: absolute; left: 20px; top: 50%; display: flex; gap: 5px; translate: 0 -50%; opacity: 0; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); }
+.js .scene.play .typing { animation: aparece .2s calc(var(--a) * 1s) forwards, some .2s calc(var(--b) * 1s) forwards; }
+.js .scene.play .typing i { animation: pula .5s ease-in-out calc(var(--a) * 1s) 3; }
+.js .scene.play .typing i:nth-child(2) { animation-delay: calc(var(--a) * 1s + .12s); }
+.js .scene.play .typing i:nth-child(3) { animation-delay: calc(var(--a) * 1s + .24s); }
+@keyframes pula { 50% { transform: translateY(-4px); } }
+
+/* Números que contam */
+.num { display: inline-block; font-variant-numeric: tabular-nums; }
+
+/* Digitação */
+.tw-off { opacity: 0; }
+.tw-cur::after { content: ""; display: inline-block; width: 0; height: 1.05em; margin-right: -2px; border-left: 2px solid var(--mint); vertical-align: -.15em; animation: pisca .8s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+
+/* MCP: ferramenta rodando antes do resultado */
+.state { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 24px; }
+.spin { position: absolute; right: 2px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; border-radius: 50%; border: 2px solid var(--night-line); border-top-color: var(--peri); opacity: 0; }
+.js .scene.play .spin { animation: gira .7s linear infinite, aparece .2s calc(var(--a) * 1s) forwards, some .15s calc(var(--b) * 1s - .1s) forwards; }
+
+/* Rotina de dados: barra de progresso */
+.log .track { display: block; height: 4px; border-radius: 4px; background: var(--night-line); overflow: hidden; }
+.track span { display: block; height: 100%; background: var(--mint); transform-origin: left; }
+.js .scene .track span { transform: scaleX(0); }
+.js .scene.play .track span { animation: carga 2.5s var(--ease) .5s forwards; }
+@keyframes carga { 0% { transform: scaleX(0); } 28% { transform: scaleX(.3); } 52% { transform: scaleX(.56); } 78% { transform: scaleX(.82); } 100% { transform: scaleX(1); } }
+
+/* Custos da simulação (versão anônima) */
+.custo { margin: clamp(40px, 5vw, 64px) 0 0; background: #fff; border: 1px solid var(--rule); border-radius: 20px; padding: clamp(22px, 3vw, 40px); }
+.custo h4 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
+.custo figcaption p { margin-top: 10px; color: var(--dim); max-width: 62ch; }
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 4px; font-size: 15px; color: #3b4960; }
+.legenda li { display: flex; align-items: center; gap: 8px; }
+.legenda i { width: 12px; height: 12px; border-radius: 3px; }
+.s0 { background: #b7c1d5; } .s1 { background: var(--blue); } .s2 { background: #8ea3ff; } .s3 { background: #1aa983; }
+.pilhas li { display: grid; grid-template-columns: minmax(0, 19.5em) minmax(0, 1fr) 6.6em 3.4em; gap: 6px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.pilhas .bar { display: flex; gap: 2px; height: 28px; }
+.pilhas .bar i { display: block; flex: none; width: calc(var(--w) * 1%); height: 100%; border-radius: 3px; }
+.pilhas b { font-weight: 650; text-align: right; white-space: nowrap; }
+.pilhas em { font-style: normal; font-weight: 650; color: #0b7a5c; text-align: right; }
+.pilhas .best span { font-weight: 650; }
+.js .custo.scene .bar i { transform: scaleX(0); transform-origin: left; }
+.js .custo.scene.play .bar i { animation: grow .5s var(--ease) calc(var(--at, 0) * 1s) forwards; }
+.custo .insight { margin-top: 24px; font-size: 18px; max-width: 54ch; }
+.custo .small { margin-top: 12px; max-width: 60ch; }
+
+/* Tutor: faíscas no acerto */
+.faisca { position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 2px; pointer-events: none; z-index: 3; }
+
+/* Foto: inclina com reflexo e tem um anel de luz girando */
+.foto { border-radius: 22px; transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease); }
+.foto.move { transition: transform .12s linear; }
+.foto::before { content: ""; position: absolute; inset: -5px; border-radius: 25px; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 60%, var(--mint) 78%, var(--peri) 90%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.foto.vivo::before { animation: ang 7s linear infinite; }
+.brilho { position: absolute; inset: 0; border-radius: 20px; pointer-events: none; opacity: 0; transition: opacity .4s; mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.34), transparent 55%); }
+.foto.move .brilho { opacity: 1; }
+
+/* Modo alerta do terminal ("sudo hack"; "reset" desfaz) */
+html.alerta { --blue: #d63a3a; --blue-deep: #b52b2b; --accent-2: #c43c3c; --cta: #e04848; --cta-hover: #c93c3c; --tint: #ffe1dc;
+  --peri: #ffb2a6; --mint: #ff8b7b; --mint-bg: #2c1316; --mint-line: #6d2c31; --night: #160b0e; --night-2: #25151a; --night-line: #4c2b31; --soft: #e6bec1; --fog: #fff3f3; }
+html.alerta body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,70,70,.06) 0 1px, transparent 1px 4px); animation: alarme 1.5s ease-in-out 3; }
+@keyframes alarme { 50% { box-shadow: inset 0 0 160px rgba(255,40,40,.45); } }
+html.alerta .selo { color: #9c2323; }
+
+/* Pausa do movimento contínuo: botão no cabeçalho, escolha lembrada entre visitas */
+.movimento { display: none; }
+.js .movimento { display: inline-grid; place-items: center; flex: none; width: 42px; height: 42px; padding: 0; border-radius: 9px;
+  border: 1px solid #4a5b78; background: none; color: var(--soft); cursor: pointer; transition: color .2s, border-color .2s; }
+.js .movimento + .btn { margin-left: -14px; }
+.movimento:hover { color: #fff; border-color: var(--peri); }
+.movimento .icon { width: 16px; height: 16px; }
+.movimento .i-play, .movimento.off .i-pause { display: none; }
+.movimento.off .i-play { display: block; }
+html.parado .pulsos { opacity: 0; }
+html.parado .foto.vivo::before, html.parado .graph .orb.css { animation-play-state: paused; }
+
+/* Texto corrido sem palavra sozinha na última linha */
+p, li, figcaption { text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .js .movimento + .btn { margin-left: 0; }
+  .js .movimento { width: 44px; height: 44px; }
+  .rede { -webkit-mask: linear-gradient(180deg, rgba(0,0,0,.3), #000 48%); mask: linear-gradient(180deg, rgba(0,0,0,.3), #000 48%); }
+  .top li a::after { display: none; }
+  .pilhas li { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .pilhas span { grid-column: 1 / -1; }
+  .state { justify-content: flex-start; }
+  .spin { right: auto; left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .movimento { display: none; }
+  .js .scene .node { opacity: 1; scale: 1; }
+  .js .scene .track span, .js .custo.scene .bar i { transform: none; }
+  .rede, .graph .orb { opacity: 1; scale: 1; }
+  .tw-off { opacity: 1; }
+}
+@media print {
+  .js .scene .node { opacity: 1; scale: 1; }
+  .js .scene .track span, .js .custo.scene .bar i { transform: none; }
+  .rede, .graph .orb, .pulsos, #flash, .movimento { display: none !important; }
+}

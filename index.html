@@ -1,623 +1,409 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Francisco Anderson — Dev & Data</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'><path fill='%23FFFFFF' d='M392.8 65.2C375.8 60.3 358.1 70.2 353.2 87.2L225.2 535.2C220.3 552.2 230.2 569.9 247.2 574.8C264.2 579.7 281.9 569.8 286.8 552.8L414.8 104.8C419.7 87.8 409.8 70.1 392.8 65.2zM457.4 201.3C444.9 213.8 444.9 234.1 457.4 246.6L530.8 320L457.4 393.4C444.9 405.9 444.9 426.2 457.4 438.7C469.9 451.2 490.2 451.2 502.7 438.7L598.7 342.7C611.2 330.2 611.2 309.9 598.7 297.4L502.7 201.4C490.2 188.9 469.9 188.9 457.4 201.4zM182.7 201.3C170.2 188.8 149.9 188.8 137.4 201.3L41.4 297.3C28.9 309.8 28.9 330.1 41.4 342.6L137.4 438.6C149.9 451.1 170.2 451.1 182.7 438.6C195.2 426.1 195.2 405.8 182.7 393.3L109.3 320L182.6 246.6C195.1 234.1 195.1 213.8 182.6 201.3z'/></svg>">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Francisco Anderson | Dados, BI e agentes de IA</title>
+<meta name="description" content="Portfólio de Francisco Anderson, estagiário de Dados e BI no Rio de Janeiro. Assistentes de IA sobre Power BI, MCP, orquestração de agentes e automação em Python.">
+<meta name="theme-color" content="#101725">
+<link rel="canonical" href="https://andersonndiass.github.io/Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Francisco Anderson | Dados, BI e agentes de IA">
+<meta property="og:description" content="Assistentes de IA que consultam os dados e conferem a própria resposta.">
+<meta property="og:url" content="https://andersonndiass.github.io/Portfolio/">
+<meta property="og:image" content="https://andersonndiass.github.io/Portfolio/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23344ad4'/><path d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preload" href="assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/efeitos.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div id="screen-flash"></div>
-  <div class="mouse-glow"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-team" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="2"/><rect x="2" y="16" width="7" height="6" rx="2"/><rect x="15" y="16" width="7" height="6" rx="2"/><path d="M12 8v4m-6.5 4v-4h13v4"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 2 8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 5 6 6-6 6m9 1h7"/></symbol>
+</svg>
+<a class="skip" href="#projetos">Pular para os projetos</a>
+<div id="flash" aria-hidden="true"></div>
 
-  <!-- HEADER -->
-  <header>
-    <div class="header-inner">
-      <a href="#hero" class="logo">fa<span>.</span>dev</a>
-      <button class="hamburger" id="hamburger">☰</button>
-      <nav id="nav">
-        <ul>
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#habilidades">Habilidades</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#academico">Acadêmico</a></li>
-          <li><a href="./assets/Curriculo Francisco .pdf" download class="nav-cv">↓ Currículo</a></li>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="fa.dev, início">fa<b>.</b>dev</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#jogos-e-apps">Jogos e apps</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <button class="movimento" type="button" aria-label="Pausar animações" title="Pausar animações"><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <a class="btn" href="assets/curriculo-francisco-anderson.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Currículo</a>
+  </div>
+</header>
+
+<main>
+<section class="hero night" id="inicio">
+  <canvas class="rede" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1><span class="w" style="--i:0">Construo</span> <span class="w" style="--i:1">assistentes</span> <span class="w" style="--i:2">de</span> <span class="w" style="--i:3">IA</span> <span class="w" style="--i:4">que</span> <span class="w" style="--i:5">consultam</span> <span class="w" style="--i:6">os</span> <span class="w" style="--i:7">dados</span> <span class="w" style="--i:8">e</span> <span class="w" style="--i:9">conferem</span> <span class="w" style="--i:10">a</span> <span class="w" style="--i:11">própria</span> <span class="w" style="--i:12">resposta.</span></h1>
+      <p class="hero-lead sobe" style="--d:.95s"><strong>Sou <span class="nome">Francisco Anderson</span>, estagiário de Dados &amp; BI no Rio de Janeiro.</strong> Trabalho com Power BI, Microsoft Fabric, Python e agentes de IA.</p>
+      <div class="row sobe" style="--d:1.1s">
+        <a class="btn main" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://wa.me/5521982605543?text=Ol%C3%A1%20Francisco%2C%20vim%20pelo%20seu%20portf%C3%B3lio!" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="team scene" id="equipe">
+      <div class="team-ask sobe" style="--d:.45s" role="group" aria-label="Escolha uma pergunta para a equipe de agentes">
+        <button class="chip" type="button" data-q="ia" aria-pressed="true">O que já fez com IA?</button>
+        <button class="chip" type="button" data-q="dados" aria-pressed="false">Trabalha com Power BI?</button>
+        <button class="chip" type="button" data-q="orq" aria-pressed="false">Sabe orquestrar agentes?</button>
+      </div>
+      <div class="graph" aria-hidden="true">
+        <div class="orb"><canvas></canvas></div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path vector-effect="non-scaling-stroke" d="M15 46C33 46 30 18 50 18M15 46C33 46 30 74 50 74"/>
+          <path vector-effect="non-scaling-stroke" d="M50 18C70 18 67 46 85 46M50 74C70 74 67 46 85 46"/>
+        </svg>
+        <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path vector-effect="non-scaling-stroke" d="M15 46C33 46 30 18 50 18M15 46C33 46 30 74 50 74M50 18C70 18 67 46 85 46M50 74C70 74 67 46 85 46"/>
+        </svg>
+        <canvas class="pulsos"></canvas>
+        <div class="node" style="left:15%;top:50%;--at:.2"><i><svg class="icon"><use href="#i-team"/></svg></i><span>Coordenador</span></div>
+        <div class="node" style="left:50%;top:22%;--at:.92"><i><svg class="icon"><use href="#i-search"/></svg></i><span data-a>Projetos</span></div>
+        <div class="node" style="left:50%;top:78%;--at:.98"><i><svg class="icon"><use href="#i-data"/></svg></i><span data-b>Experiência</span></div>
+        <div class="node last" style="left:85%;top:50%;--at:1.55"><i><svg class="icon"><use href="#i-doc"/></svg></i><span>Redator</span></div>
+      </div>
+      <div class="answer in" style="--at:.35">
+        <p class="status" aria-hidden="true"></p>
+        <p><span data-answer>Dois assistentes que respondem sobre Power BI, um conector MCP, uma fábrica de filtros com vários agentes e um tutor de exatas.</span></p>
+        <a href="#projetos" data-link>Ver os projetos de IA</a>
+        <span class="sr" data-sr aria-live="polite"></span>
+      </div>
+      <p class="small">Demonstração com respostas escritas por mim, sem chamada a um modelo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="work" id="projetos">
+  <div class="wrap">
+    <h2>Projetos de IA e dados</h2>
+    <p>Cada projeto aparece funcionando. Os do estágio estão em versão anônima, por causa da LGPD e do sigilo da empresa: nomes, clientes e valores das cenas são fictícios. O trabalho foi feito em equipe.</p>
+  </div>
+
+  <section class="case" id="whatsapp">
+    <div class="wrap split">
+      <div class="text">
+        <h3>Assistente de BI no WhatsApp</h3>
+        <div class="selo">Projeto do estágio, em versão anônima</div>
+        <p>A pessoa pergunta por texto ou áudio e recebe o número na conversa, sem abrir o relatório.</p>
+        <p>O sistema escolhe o relatório certo entre cinco, gera a consulta DAX e responde com o período usado.</p>
+        <ul class="facts">
+          <li><b>A IA escreve, o código decide.</b> Só consultas de leitura passam pela validação.</li>
+          <li><b>Nenhum número sem origem.</b> Cada valor da resposta é conferido contra o resultado da consulta.</li>
+          <li><b>Áudio transcrito localmente.</b> A gravação não vai para serviços de transcrição de terceiros.</li>
         </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-glow2"></div>
-    <div class="hero-inner">
-      <div class="hero-text">
-        <div class="hero-tag fade-in fade-in-1"><span></span> Disponível para estágio</div>
-        <h1 class="hero-name fade-in fade-in-2">
-          Francisco<br>
-          <span id="hacker" class="line2">Anderson</span>
-        </h1>
-        <p class="hero-role fade-in fade-in-3">
-          Analista de Dados · <span class="highlight">Dev & Data</span>
-        </p>
-        <p class="hero-desc fade-in fade-in-3">
-          Estudante de ADS apaixonado por tecnologia. Desenvolvo projetos com Python, Power BI, SQL e JavaScript — de projetos premiados a dashboards analíticos.
-        </p>
-        <div class="hero-actions fade-in fade-in-4">
-          <a href="#projetos" class="btn-primary">Ver Projetos →</a>
-         <a href="https://wa.me/5521982605543?text=Olá%20Francisco,%20vim%20pelo%20seu%20portfólio!"
-   target="_blank"
-   class="btn-whatsapp">
-   
-   <i class="fa-brands fa-whatsapp"></i>
-   <span>Entrar em contato</span>
-</a>
-        </div>
+        <p class="stack">Python, Power BI, DAX, LLM, Whisper, WhatsApp Cloud API, Cloudflare Workers</p>
       </div>
-
-      <div class="hero-photo-wrap">
-        <div class="hero-photo-frame" data-tilt>
-          <div class="photo-placeholder"><img src="assets/eu.png" alt="Francisco Anderson"></div>
-        </div>
-        <div class="hero-socials">
-          <a href="https://github.com/Andersonndiass" target="_blank" class="social-link">GH</a>
-          <a href="https://www.linkedin.com/in/andersonndiass" target="_blank" class="social-link">IN</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SOBRE -->
-  <section id="sobre">
-    <div class="section-inner">
-      <p class="section-label">// 01 sobre mim</p>
-      <h2 class="section-title">Quem sou eu</h2>
-      <div class="divider"></div>
-
-      <div class="sobre-grid">
-        <div class="sobre-text">
-          <p>Sou Francisco Anderson, estudante de Análise e Desenvolvimento de Sistemas na Estácio (conclusão em 2028), com formação técnica em Produção de Jogos Digitais pelo CEJLL-Nave Rio.</p>
-          <p>Tenho facilidade com tecnologia e venho desenvolvendo projetos práticos nas áreas de análise de dados, desenvolvimento web e criação de games — dois deles premiados como melhores da turma.</p>
-          <p>Busco uma vaga de estágio onde possa aplicar meu raciocínio lógico e continuar crescendo como desenvolvedor.</p>
-
-          <ul class="info-list" style="margin-top:1.5rem;">
-            <li><strong>Localização</strong><span>Rio de Janeiro — RJ</span></li>
-            <li><strong>E-mail</strong><span><a href="mailto:andersondiasss018@gmail.com" style="color:var(--accent);text-decoration:none;">andersondiasss018@gmail.com</a></span></li>
-            <li><strong>Idiomas</strong><span>Português (nativo) · Inglês (básico / leitura técnica)</span></li>
+      <figure class="panel scene" aria-label="Simulação de conversa com o assistente de BI">
+        <div class="chat">
+          <div class="me voice in"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span class="bars" aria-hidden="true"><i style="height:8px;--j:0"></i><i style="height:16px;--j:1"></i><i style="height:24px;--j:2"></i><i style="height:14px;--j:3"></i><i style="height:27px;--j:4"></i><i style="height:20px;--j:5"></i><i style="height:10px;--j:6"></i><i style="height:22px;--j:7"></i><i style="height:28px;--j:8"></i><i style="height:17px;--j:9"></i><i style="height:12px;--j:10"></i><i style="height:21px;--j:11"></i><i style="height:9px;--j:12"></i><i style="height:15px;--j:13"></i><i style="height:7px;--j:14"></i></span>0:04</div>
+          <div class="me in" style="--at:.5">Quanto a filial Centro faturou em setembro?</div>
+          <ul class="trace">
+            <li class="in" style="--at:1.1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consulta validada, somente leitura</li>
+            <li class="in" style="--at:1.6"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Valor conferido com o resultado</li>
           </ul>
-
-          <div class="sobre-stats">
-            <div class="stat-card glow-effect" data-tilt>
-              <span class="stat-num" data-target="4">0</span>
-              <span class="stat-label">PROJETOS</span>
-            </div>
-            <div class="stat-card glow-effect" data-tilt>
-              <span class="stat-num" data-target="2">0</span>
-              <span class="stat-label">PREMIAÇÕES</span>
-            </div>
-            <div class="stat-card glow-effect" data-tilt>
-              <span class="stat-num" data-target="170">0</span>
-              <span class="stat-label">CERTIFICAÇÕES</span>
-            </div>
-          </div>
+          <div class="bot box in" style="--at:1.9"><span class="typing" style="--a:1.9;--b:2.7" aria-hidden="true"><i></i><i></i><i></i></span><div class="msg in" style="--at:2.75">A filial Centro faturou<strong class="num" data-count="412300" data-fmt="brl" data-at="2.75">R$ 412.300,00</strong>em setembro de 2026, mês já fechado.</div></div>
+          <div class="replies in" style="--at:3.4" aria-hidden="true"><span>Comparar com agosto</span><span>Ver por produto</span></div>
         </div>
+        <div class="panel-foot"><span class="small">Simulação com dados fictícios</span><button class="again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Repetir</button></div>
+      </figure>
+    </div>
+    <div class="wrap">
+      <figure class="custo scene" aria-labelledby="custo-t">
+        <figcaption>
+          <h4 id="custo-t">Cerca de R$ 79 mil a menos por ano, na simulação</h4>
+          <p>Quanto custaria por mês o sistema próprio de bots no WhatsApp, comparado à plataforma contratada hoje.</p>
+        </figcaption>
+        <ul class="legenda" aria-hidden="true"><li><i class="s1"></i>API do WhatsApp (Meta)</li><li><i class="s2"></i>Servidor na nuvem</li><li><i class="s3"></i>Modelo de IA</li></ul>
+        <ul class="pilhas" aria-hidden="true">
+          <li><span>Plataforma contratada hoje</span><div class="bar"><i class="s0" style="--w:100;--at:.2"></i></div><b class="num in" style="--at:.2" data-count="11.3" data-fmt="mil" data-dec="1" data-at=".2">R$ 11,3 mil</b><em></em></li>
+          <li><span>Sistema próprio + Claude Sonnet 5.5</span><div class="bar"><i class="s1" style="--w:31.1;--at:.45"></i><i class="s2" style="--w:9.56;--at:.7"></i><i class="s3" style="--w:20.35;--at:.9"></i></div><b class="num in" style="--at:.45" data-count="6.89" data-fmt="mil" data-dec="2" data-at=".45">R$ 6,89 mil</b><em class="in" style="--at:1.2">−39%</em></li>
+          <li><span>Sistema próprio + DeepSeek V4.1 Flash</span><div class="bar"><i class="s1" style="--w:31.1;--at:.65"></i><i class="s2" style="--w:9.56;--at:.9"></i><i class="s3" style="--w:2.29;--at:1.1"></i></div><b class="num in" style="--at:.65" data-count="4.85" data-fmt="mil" data-dec="2" data-at=".65">R$ 4,85 mil</b><em class="in" style="--at:1.4">−57%</em></li>
+          <li class="best"><span>Sistema próprio + Claude Haiku 5.5</span><div class="bar"><i class="s1" style="--w:31.1;--at:.85"></i><i class="s2" style="--w:9.56;--at:1.1"></i><i class="s3" style="--w:1.02;--at:1.3"></i></div><b class="num in" style="--at:.85" data-count="4.71" data-fmt="mil" data-dec="2" data-at=".85">R$ 4,71 mil</b><em class="in" style="--at:1.6">−58%</em></li>
+        </ul>
+        <table class="sr">
+          <caption>Custo mensal projetado, em reais</caption>
+          <thead><tr><th>Opção</th><th>API do WhatsApp (Meta)</th><th>Servidor na nuvem</th><th>Modelo de IA</th><th>Total por mês</th><th>Redução</th></tr></thead>
+          <tbody>
+            <tr><td>Plataforma contratada hoje</td><td>-</td><td>-</td><td>-</td><td>R$ 11.300,00</td><td>-</td></tr>
+            <tr><td>Sistema próprio + Claude Sonnet 5.5</td><td>R$ 3.514,56</td><td>R$ 1.080,62</td><td>R$ 2.299,78</td><td>R$ 6.894,95</td><td>39%</td></tr>
+            <tr><td>Sistema próprio + DeepSeek V4.1 Flash</td><td>R$ 3.514,56</td><td>R$ 1.080,62</td><td>R$ 258,38</td><td>R$ 4.853,55</td><td>57%</td></tr>
+            <tr><td>Sistema próprio + Claude Haiku 5.5</td><td>R$ 3.514,56</td><td>R$ 1.080,62</td><td>R$ 114,99</td><td>R$ 4.710,17</td><td>58%</td></tr>
+          </tbody>
+        </table>
+        <p class="insight">O modelo de IA é a menor parte da conta: R$ 115 por mês com o Claude Haiku 5.5. O maior custo é a API do WhatsApp, igual nas três opções.</p>
+        <p class="small">Simulação com o volume médio de mensagens de setembro a novembro de 2026 e as tabelas oficiais de preço. Versão anônima, por causa da LGPD e do sigilo da empresa: o nome da empresa, o fornecedor atual e os dados de clientes foram omitidos.</p>
+      </figure>
+    </div>
+  </section>
 
-        <div>
-          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;">
-            <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);margin-bottom:1rem;letter-spacing:.1em;">// stacks principal</p>
-            <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-              <span class="tag">Python</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">HTML/CSS</span>
-              <span class="tag">Git</span>
-              <span class="tag">Excel</span>
-            </div>
-            <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);">
-              <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);margin-bottom:.75rem;letter-spacing:.1em;">// redes sociais</p>
-              <div style="display:flex;flex-direction:column;gap:.5rem;">
-                <a href="https://github.com/Andersonndiass" target="_blank" style="color:var(--muted);text-decoration:none;font-size:.85rem;">↗ github.com/Andersonndiass</a>
-                <a href="https://www.linkedin.com/in/andersonndiass" target="_blank" style="color:var(--muted);text-decoration:none;font-size:.85rem;">↗ linkedin.com/in/andersonndiass</a>
-              </div>
-            </div>
-          </div>
+  <section class="case" id="power-bi">
+    <div class="wrap">
+      <div class="split">
+        <div class="text">
+          <h3>Chat dentro do Power BI</h3>
+        <div class="selo">Projeto do estágio, em versão anônima</div>
+          <p>Um visual personalizado responde perguntas sobre o próprio relatório, em texto, tabela, gráfico ou Excel.</p>
         </div>
+        <div class="text">
+          <p>O assistente usa as medidas oficiais do modelo, guiado por um catálogo de 128 medidas. Cada uma é classificada como fluxo, estoque ou taxa, o que evita somar percentuais ou saldos de meses diferentes.</p>
+          <p class="stack">Power BI Custom Visuals, DAX, RLS, LLM, Cloudflare Workers</p>
+        </div>
+      </div>
+      <figure class="panel report scene" aria-label="Simulação de relatório com chat integrado">
+        <div class="box">
+          <h4>Faturamento por filial, setembro de 2026</h4>
+          <ul class="bars-h">
+            <li><span>Norte</span><i style="--v:100;--at:1.7"></i><b class="num in" style="--at:1.7" data-count="518" data-fmt="mil" data-at="1.7" data-dur="1">R$ 518 mil</b></li>
+            <li><span>Centro</span><i style="--v:80;--at:1.8"></i><b class="num in" style="--at:1.8" data-count="412" data-fmt="mil" data-at="1.8" data-dur="1">R$ 412 mil</b></li>
+            <li><span>Sul</span><i style="--v:67;--at:1.9"></i><b class="num in" style="--at:1.9" data-count="347" data-fmt="mil" data-at="1.9" data-dur="1">R$ 347 mil</b></li>
+            <li><span>Leste</span><i style="--v:50;--at:2"></i><b class="num in" style="--at:2" data-count="259" data-fmt="mil" data-at="2" data-dur="1">R$ 259 mil</b></li>
+            <li><span>Oeste</span><i style="--v:36;--at:2.1"></i><b class="num in" style="--at:2.1" data-count="186" data-fmt="mil" data-at="2.1" data-dur="1">R$ 186 mil</b></li>
+          </ul>
+          <div class="panel-foot"><span class="small">Simulação com dados fictícios</span><button class="again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Repetir</button></div>
+        </div>
+        <div class="chat">
+          <div class="me in">Faturamento por filial em setembro</div>
+          <div class="code box in" style="--at:.7"><pre data-type data-at=".85" data-speed="9">EVALUATE
+SUMMARIZECOLUMNS(
+  filial[nome],
+  TREATAS({<em>"2026-09"</em>},
+    calendario[mes]),
+  <em>"Faturamento"</em>, [faturamento]
+)</pre></div>
+          <div class="bot box in" style="--at:2.6">Norte lidera com R$ 518 mil. As cinco filiais somam R$ 1,72 milhão no mês.</div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case" id="mcp">
+    <div class="wrap split flip">
+      <div class="text">
+        <h3>Power BI conectado ao Claude</h3>
+        <div class="selo">Projeto do estágio, em versão anônima</div>
+        <p>Um conector MCP permite perguntar aos modelos do Power BI em uma conversa, sem exportar planilhas.</p>
+        <p>Cada pessoa entra com a própria conta Microsoft. Uma skill que escrevi diz à IA qual modelo consultar, proíbe edições e exige aviso quando o dado está defasado.</p>
+        <ul class="facts">
+          <li><b>Situação:</b> entregue para teste interno. A liberação para toda a empresa depende da TI.</li>
+        </ul>
+        <p class="stack">MCP, Microsoft Fabric, Entra ID, Claude, GitHub</p>
+      </div>
+      <figure class="panel scene" aria-label="Simulação de uso de ferramentas via MCP">
+        <p class="ask in">Como está a captação deste mês em relação à meta?</p>
+        <ul class="steps box">
+          <li class="in" style="--at:.5"><span>Entrar com a conta da pessoa<br><code>login Microsoft</code></span><span class="state"><i class="spin" style="--a:0.65;--b:1" aria-hidden="true"></i><span class="done in" style="--at:1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Acesso confirmado</span></span></li>
+          <li class="in" style="--at:1.3"><span>Escolher o modelo<br><code>regras da skill</code></span><span class="state"><i class="spin" style="--a:1.45;--b:1.8" aria-hidden="true"></i><span class="done in" style="--at:1.8"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Modelo de metas</span></span></li>
+          <li class="in" style="--at:2.1"><span>Checar a atualização<br><code>histórico do modelo</code></span><span class="state"><i class="spin" style="--a:2.25;--b:2.6" aria-hidden="true"></i><span class="done in" style="--at:2.6"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Atualizado hoje, 7h</span></span></li>
+        </ul>
+        <div class="result in" style="--at:3.1">A captação está em <b class="num" data-count="74" data-fmt="pct" data-at="3.1" data-dur=".9">74%</b> da meta, com dados até ontem.</div>
+        <div class="panel-foot"><span class="small">Simulação com dados fictícios</span><button class="again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Repetir</button></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="factory night dots" id="fabrica">
+    <div class="wrap">
+      <div class="head">
+        <h3>Fábrica de filtros: agentes que constroem, testam e corrigem</h3>
+        <p>Projeto pessoal. Um painel de desktop comanda um orquestrador em PowerShell, e agentes de IA montam efeitos para o TikTok no Effect House. Publicar continua sendo decisão minha.</p>
+      </div>
+      <div class="film">
+        <video id="filme" muted loop playsinline preload="none" width="1920" height="1080" poster="assets/video/fabrica.jpg" aria-label="Animação: cartões de filtros passam por fila, construção, revisão e chegam prontos para teste. Um deles é reprovado, volta e é aprovado.">
+          <source src="assets/video/fabrica-vertical.mp4" type="video/mp4" media="(max-width:760px)">
+          <source src="assets/video/fabrica.mp4" type="video/mp4">
+        </video>
+        <button class="btn" type="button" id="filme-btn">Reproduzir</button>
+      </div>
+      <dl class="roles">
+        <div><dt>Coordenador</dt><dd>Faz a revisão de qualidade, registra aprovado ou reprovado e corrige.</dd></div>
+        <div><dt>Construtores</dt><dd>Montam cada filtro. Podem ser Codex, Gemini ou OpenCode.</dd></div>
+        <div><dt>Auxiliar</dt><dd>Cuida das tarefas menores com modelos gratuitos.</dd></div>
+        <div><dt>Painel</dt><dd>Quadro de etapas, registro ao vivo e consumo de tokens por agente.</dd></div>
+      </dl>
+      <p class="stack">PowerShell, Node.js, Claude Code, Codex, Gemini, OpenCode, MCP, Effect House</p>
+    </div>
+  </section>
+
+  <section class="case" id="tutor">
+    <div class="wrap split">
+      <div class="text">
+        <h3>Tutor de exatas</h3>
+        <p>Um tutor para alunos de faculdade que funciona dentro da IA que eles já usam, por MCP.</p>
+        <p>A IA conversa e explica. Trilha, material com fonte, exercícios e progresso vêm do servidor, e o gabarito nunca vai para o modelo. Por isso a correção é exata, como neste exemplo.</p>
+        <ul class="facts">
+          <li><b>Situação:</b> em desenvolvimento. O lançamento começa por exatas da faculdade.</li>
+        </ul>
+        <p class="stack">Next.js, Supabase, MCP, OAuth, Vercel</p>
+      </div>
+      <div class="panel" id="quiz">
+        <p class="quiz-q">Qual é a derivada de <span class="math">f(x) = 2x³ + 3x</span>?</p>
+        <div class="opts" role="group" aria-label="Alternativas">
+          <button class="opt" type="button" data-v="a"><span class="math">6x² + 3x</span><span></span></button>
+          <button class="opt" type="button" data-v="b"><span class="math">6x² + 3</span><span></span></button>
+          <button class="opt" type="button" data-v="c"><span class="math">2x² + 3</span><span></span></button>
+        </div>
+        <div class="result feedback" aria-live="polite" id="quiz-r">Escolha uma alternativa. A correção é feita por código, sem IA.</div>
       </div>
     </div>
   </section>
 
-  <!-- HABILIDADES -->
-  <section id="habilidades">
-    <div class="section-inner">
-      <p class="section-label">// 02 habilidades</p>
-      <h2 class="section-title">Skills</h2>
-      <div class="divider"></div>
-
-      <div class="skills-tabs">
-        <button class="tab-btn active" data-tab="hard">Hard Skills</button>
-        <button class="tab-btn" data-tab="soft">Soft Skills</button>
-        <button class="tab-btn" data-tab="dev">Em Desenvolvimento</button>
+  <section class="case" id="automacao">
+    <div class="wrap split flip">
+      <div class="text">
+        <h3>Automação e engenharia de dados</h3>
+        <div class="selo">Projeto do estágio, em versão anônima</div>
+        <p>Uma rotina em Python lê os resultados no Power BI, monta e envia 92 e-mails personalizados de metas. Antes, era tudo manual.</p>
+        <ul class="facts">
+          <li><b>Pipelines no Microsoft Fabric:</b> notebooks PySpark em camadas Bronze, Silver e Gold para dados de CRM.</li>
+          <li><b>Monitor de lakehouses:</b> coleta modelos, fluxos, notebooks e pipelines pelas APIs do Power BI e do Fabric.</li>
+          <li><b>Painel de metas 2026:</b> indicadores em DAX, com acesso por diretor, líder e analista.</li>
+          <li><b>Rankings de campanhas:</b> modelo semântico escrito em TMDL.</li>
+        </ul>
+        <p class="stack">Python, PySpark, Delta Lake, DAX, Power Query M, TMDL, Power Automate</p>
       </div>
-
-      <div class="skills-panel active" id="panel-hard">
-        <div class="skill-chip"><i class="devicon-python-plain skill-icon"></i>Python</div>
-        <div class="skill-chip"><i class="devicon-postgresql-plain skill-icon"></i>SQL</div>
-        <div class="skill-chip"><i class="devicon-minitab-plain skill-icon"></i>Power BI</div>
-        <div class="skill-chip"><i class="devicon-pytest-plain skill-icon"></i>Excel</div>
-        <div class="skill-chip"><i class="devicon-javascript-plain skill-icon"></i>JavaScript</div>
-        <div class="skill-chip"><i class="devicon-typescript-plain skill-icon"></i>TypeScript</div>
-        <div class="skill-chip"><i class="devicon-html5-plain skill-icon"></i>HTML</div>
-        <div class="skill-chip"><i class="devicon-css3-plain skill-icon"></i>CSS</div>
-        <div class="skill-chip"><i class="devicon-git-plain skill-icon"></i>Git</div>
-        <div class="skill-chip"><i class="devicon-github-original skill-icon"></i>GitHub</div>
-      </div>
-
-      <div class="skills-panel" id="panel-soft">
-        <span class="soft-chip"><i class="fa-solid fa-comments skill-icon"></i> Comunicação eficaz</span>
-        <span class="soft-chip"><i class="fa-solid fa-users skill-icon"></i> Colaboração em equipe</span>
-        <span class="soft-chip"><i class="fa-solid fa-puzzle-piece skill-icon"></i> Resolução de problemas</span>
-        <span class="soft-chip"><i class="fa-solid fa-brain skill-icon"></i> Pensamento analítico</span>
-        <span class="soft-chip"><i class="fa-solid fa-bolt skill-icon"></i> Trabalho independente</span>
-        <span class="soft-chip"><i class="fa-solid fa-bullseye skill-icon"></i> Foco em resultados</span>
-        <span class="soft-chip"><i class="fa-solid fa-book-open skill-icon"></i> Aprendizado contínuo</span>
-      </div>
-
-      <div class="skills-panel" id="panel-dev">
-        <div class="dev-card">
-          <p class="dev-card-title">Modelagem de Dados</p>
-          <p class="dev-card-sub">Estruturação para BI</p>
-          <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+      <figure class="panel scene" aria-label="Ilustração da rotina de e-mails de metas">
+        <div class="term box">
+          <div class="term-top"><svg class="icon" aria-hidden="true"><use href="#i-term"/></svg>Rotina de metas</div>
+          <ul class="log">
+            <li class="cmd in">$ python envio_metas.py</li>
+            <li class="in" style="--at:.6">Lendo metas no Power BI <b>ok</b></li>
+            <li class="in" style="--at:1.2">Calculando atingimento <b>ok</b></li>
+            <li class="in" style="--at:1.8">Montando mensagens <b class="num" data-count="92" data-at="1.8" data-dur=".5">92</b></li>
+            <li class="in" style="--at:2.4">Enviando <b class="num" data-count="92" data-fmt="de" data-of="92" data-at="2.4" data-dur=".55">92 de 92</b></li>
+            <li class="track" aria-hidden="true"><span></span></li>
+            <li class="ok in" style="--at:3">Envio concluído</li>
+          </ul>
         </div>
-        <div class="dev-card">
-          <p class="dev-card-title">Pandas & NumPy</p>
-          <p class="dev-card-sub">Data analytics e Manipulação em Python</p>
-          <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
-        </div>
-        <div class="dev-card">
-          <p class="dev-card-title">ETL / Data Pipelines</p>
-          <p class="dev-card-sub">Extração, transformação e carga de dados</p>
-          <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
-        </div>
-        <div class="dev-card">
-          <p class="dev-card-title">Inglês Técnico</p>
-          <p class="dev-card-sub">Comunicação profissional</p>
-          <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
-        </div>
-        <div class="dev-card">
-          <p class="dev-card-title">SQL Avançado</p>
-          <p class="dev-card-sub">Joins complexos e CTEs</p>
-          <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
-        </div>
-      </div>
+        <div class="panel-foot"><span class="small">Ilustração da rotina</span><button class="again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Repetir</button></div>
+      </figure>
     </div>
   </section>
+</div>
 
-  <!-- PROJETOS -->
-  <section id="projetos">
-    <div class="section-inner">
-      <p class="section-label">// 03 projetos</p>
-      <h2 class="section-title">O que eu construí</h2>
-      <div class="divider"></div>
+<section class="more" id="jogos-e-apps">
+  <div class="wrap">
+    <h2>Jogos, apps e outros trabalhos</h2>
+    <div class="gallery">
+      <article class="g-wide">
+        <a class="shot" href="https://github.com/Andersonndiass/Somniphobia" target="_blank" rel="noopener"><img src="assets/img/somniphobia.webp" width="1147" height="641" loading="lazy" alt="Tela inicial do jogo Somniphobia, um quarto escuro com uma cama iluminada"></a>
+        <h3>Somniphobia</h3>
+        <p>Terror em low-poly inspirado no PS1. Um aluno tenta acordar de um pesadelo dentro da própria escola. Melhor Jogo da Turma no NAVE Rio, 2025.</p>
+        <p class="links"><a href="https://github.com/Andersonndiass/Somniphobia" target="_blank" rel="noopener">Ver Somniphobia no GitHub</a></p>
+      </article>
+      <article class="g-tall">
+        <a class="shot phones" href="https://snack.expo.dev/@francisco0/petmatch" target="_blank" rel="noopener"><img src="assets/img/petmatch-main.webp" width="480" height="1057" loading="lazy" alt="Tela do Pet Match com o perfil do cachorro Thor"><img src="assets/img/petmatch-menu.webp" width="480" height="1053" loading="lazy" alt="Menu do aplicativo Pet Match"></a>
+        <h3>Pet Match</h3>
+        <p>Aplicativo que aproxima quem doa e quem quer adotar um animal, com login, perfis e combinação por deslize.</p>
+        <p class="links"><a href="https://snack.expo.dev/@francisco0/petmatch" target="_blank" rel="noopener">Abrir o protótipo</a><a href="https://github.com/Andersonndiass/Pet-Match" target="_blank" rel="noopener">Ver Pet Match no GitHub</a></p>
+      </article>
+      <article class="g-half">
+        <a class="shot pixel" href="https://github.com/Andersonndiass/scribe_of_the_damned" target="_blank" rel="noopener"><img src="assets/img/scribe.webp" width="1280" height="720" loading="lazy" alt="Arte em pixel do jogo: um monge copista diante do chefe Asmodeus em uma página de pergaminho"></a>
+        <h3>Scribe of the Damned</h3>
+        <p>Roguelite em pixel art: um monge preso em um códice escreve palavras em latim para sobreviver. Dois capítulos construídos, com testes automatizados. Em desenvolvimento.</p>
+        <p class="links"><a href="https://github.com/Andersonndiass/scribe_of_the_damned" target="_blank" rel="noopener">Ver Scribe no GitHub</a></p>
+      </article>
+      <article class="g-half">
+        <div class="embed"><iframe title="Painel Municípios do Nordeste" src="https://app.powerbi.com/view?r=eyJrIjoiMThiMzVlOWEtMmExMi00NWZhLWIzNTQtNTQ2MTEyMTg0YWMzIiwidCI6ImYwMDNhMDVhLTNlYjQtNDQ3OC04ZDhlLTFiZmQ4YWYzYTcxMiJ9" loading="lazy" allowfullscreen></iframe></div>
+        <h3>Municípios do Nordeste</h3>
+        <p>Painel público em Power BI com indicadores socioeconômicos por município, mapa e filtros dinâmicos. Feito com SQL e DAX em 2025.</p>
+        <p class="links"><a href="https://app.powerbi.com/view?r=eyJrIjoiMThiMzVlOWEtMmExMi00NWZhLWIzNTQtNTQ2MTEyMTg0YWMzIiwidCI6ImYwMDNhMDVhLTNlYjQtNDQ3OC04ZDhlLTFiZmQ4YWYzYTcxMiJ9" target="_blank" rel="noopener">Abrir o painel em outra aba</a></p>
+      </article>
+      <ul class="list">
+        <li><b>Master Mouse</b><span>Roguelike em Godot sobre um rato que enfrenta cozinheiros. Melhor Jogo do 2º Ano no NAVE Rio, 2024.</span></li>
+        <li><b>CRM sob medida</b><span>Trabalho freelance para uma empresa de brindes corporativos, primeiro módulo de um ERP. Supabase, PostgreSQL e Vercel.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-      <div class="projects-filters">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="python">Python</button>
-        <button class="filter-btn" data-filter="sql">SQL</button>
-        <button class="filter-btn" data-filter="game">Game Dev</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="data">Data</button>
+<section class="about" id="sobre">
+  <div class="wrap cols">
+    <div class="foto"><img class="portrait" src="assets/img/francisco.webp" width="400" height="400" loading="lazy" alt="Francisco Anderson de braços cruzados em um escritório"><span class="brilho" aria-hidden="true"></span></div>
+    <div>
+      <h2>Da programação de jogos aos dados</h2>
+      <p class="intro">Comecei fazendo jogos no ensino técnico do NAVE Rio, onde dois deles foram premiados. Hoje estudo Análise e Desenvolvimento de Sistemas e trabalho com dados.</p>
+      <p>No estágio, trabalho em todo o caminho do dado: pipeline, modelo, painel e, agora, a IA que responde sobre ele. Fora dele, faço projetos próprios e trabalhos para clientes.</p>
+
+      <h3>Experiência e formação</h3>
+      <ul class="cv">
+        <li><span class="when">2026, atual</span><div><b>Estagiário de Dados &amp; BI, InvestSmartXP</b><p>Time de Performance &amp; BI: Power BI, Microsoft Fabric, automação em Python e assistentes de IA.</p></div></li>
+        <li><span class="when">2026 a 2028</span><div><b>Análise e Desenvolvimento de Sistemas, Estácio</b><p>Conclusão prevista para 2028.</p></div></li>
+        <li><span class="when">2023 a 2025</span><div><b>Técnico em Produção de Jogos Digitais, CEJLL-NAVE Rio</b><p>Programação, design de jogos e trabalho em equipe.</p></div></li>
+      </ul>
+
+      <h3>Ferramentas</h3>
+      <ul class="cv">
+        <li><span class="when">BI</span><div>Power BI, DAX, TMDL, Power Query M, RLS, Excel</div></li>
+        <li><span class="when">Dados</span><div>Microsoft Fabric, PySpark, Delta Lake, SQL, Redshift, PostgreSQL</div></li>
+        <li><span class="when">IA</span><div>Agentes com LLM, MCP, skills, uso de ferramentas, orquestração</div></li>
+        <li><span class="when">Código</span><div>Python, JavaScript, TypeScript, React Native, GDScript, Git, Docker</div></li>
+      </ul>
+
+      <h3>Cursos</h3>
+      <ul class="cv">
+        <li><span class="when">Ago. 2026</span><div><b>Docker: Engenharia de Dados com Apache Spark</b><p>Udemy, 8,5 horas</p></div></li>
+        <li><span class="when">Jul. 2026</span><div><b>Dashboards Personalizados: Power BI + Figma</b><p>Udemy, 9 horas</p></div></li>
+        <li><span class="when">Abr. 2026</span><div><b>Python: ETL Avançado e Automação Web</b><p>Infinity Big Data, 10 horas</p></div></li>
+        <li><span class="when">Fev. 2026</span><div><b>SQL para Análise de Dados</b><p>Infinity Big Data, 20 horas</p></div></li>
+        <li><span class="when">Jan. 2026</span><div><b>JavaScript e TypeScript do Básico ao Avançado</b><p>Udemy, 146 horas</p></div></li>
+        <li><span class="when">2025</span><div><b>Jornada Python e Intensivo de Análise de Dados</b><p>Hashtag Treinamentos, 8 horas cada</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact night dots" id="contato">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Vamos conversar sobre dados e IA</h2>
+        <p class="lead">Escreva para falar de vagas, projetos ou dúvidas sobre o que você viu aqui.</p>
+        <div class="row">
+          <a class="btn main" href="https://wa.me/5521982605543?text=Ol%C3%A1%20Francisco%2C%20vim%20pelo%20seu%20portf%C3%B3lio!" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+          <a class="btn" href="mailto:andersondiasss018@gmail.com">Enviar e-mail</a>
+        </div>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/andersonndiass" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Andersonndiass" target="_blank" rel="noopener">GitHub</a>
+          <a href="assets/curriculo-francisco-anderson.pdf" download>Baixar currículo</a>
+        </div>
       </div>
-
-      <div class="projects-list">
-        
-        <div class="project-item" data-tags="data sql powerbi">
-          <div class="project-header" onclick="toggleProject(this)">
-            <div class="project-header-left">
-              <span class="project-num">01</span>
-              <div class="project-title-row">
-                <span class="project-name">Análise de Municípios — Nordeste</span>
-                <div class="project-tags">
-                  <span class="tag">Power BI</span>
-                  <span class="tag">SQL</span>
-                  <span class="tag">DAX</span>
-                  <span class="tag blue">Data</span>
-                </div>
-              </div>
-              <div class="project-body">
-                <div class="project-meta">
-                  <span class="meta-item"> <strong>2025</strong></span>
-                  <span class="meta-item"> <strong>Power BI · DAX · SQL</strong></span>
-                </div>
-                <p class="project-desc">
-                  Dashboard interativo com análise socioeconômica dos municípios do Nordeste brasileiro.
-                  Inclui visualizações geográficas, indicadores por região e filtros dinâmicos para
-                  exploração dos dados — transformando dados brutos em insights estratégicos.
-                </p>
-                <div class="project-embed">
-                  <iframe
-                    title="MunicipiosNordeste"
-                    src="https://app.powerbi.com/view?r=eyJrIjoiMThiMzVlOWEtMmExMi00NWZhLWIzNTQtNTQ2MTEyMTg0YWMzIiwidCI6ImYwMDNhMDVhLTNlYjQtNDQ3OC04ZDhlLTFiZmQ4YWYzYTcxMiJ9"
-                    frameborder="0"
-                    allowFullScreen="true">
-                  </iframe>
-                </div>
-              </div>
-            </div>
-            <span class="project-chevron">+</span>
-          </div>
-        </div>
-        <!-- 01 -->
-        
-        <!-- 03 -->
-        <div class="project-item" data-tags="web javascript react">
-          <div class="project-header" onclick="toggleProject(this)">
-            <div class="project-header-left">
-              <span class="project-num">02</span>
-              <div class="project-title-row">
-                <span class="project-name">Pet Match</span>
-                <div class="project-tags">
-                  <span class="tag">React Native</span>
-                  <span class="tag">JavaScript</span>
-                  <span class="tag">Supabase</span>
-                  <span class="tag blue">Mobile</span>
-                </div>
-              </div>
-            </div>
-            <span class="project-chevron">+</span>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="meta-item"> <strong>2025</strong></span>
-              <span class="meta-item"> <strong>React Native + Supabase</strong></span>
-            </div>
-            <p class="project-desc">Aplicativo que conecta pessoas que desejam doar pets com quem quer adotar de forma responsável. Sistema de match intuitivo com autenticação, perfis e feed de animais para adoção.</p>
-            <div class="project-links">
-              <a href="https://github.com/Andersonndiass/Pet-Match" target="_blank" class="link-btn primary">↗ GitHub</a>
-              <a href="https://snack.expo.dev/@francisco0/petmatch" target="_blank" class="link-btn">▶ MVP no Expo</a>
-            </div>
-          </div>
-        </div>
-        
-        <div class="project-item" data-tags="game godot">
-          <div class="project-header" onclick="toggleProject(this)">
-            <div class="project-header-left">
-              <span class="project-num">03</span>
-              <div class="project-title-row">
-                <span class="project-name">Somniphobia <i class="fa-solid fa-trophy skill-icon"></i></span>
-                <div class="project-tags">
-                  <span class="tag">Godot</span>
-                  <span class="tag">Pixelorama</span>
-                  <span class="tag">Game Dev</span>
-                  <span class="tag blue">Terror</span>
-                </div>
-              </div>
-            </div>
-            <span class="project-chevron">+</span>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="meta-item"> <strong>2025</strong></span>
-              <span class="meta-item"> <strong>NAVE-Rio</strong></span>
-              <span class="meta-item"><i class="fa-solid fa-trophy skill-icon"></i> <strong>Melhor Jogo da Turma</strong></span>
-            </div>
-            <p class="project-desc">Jogo de simulação e terror em estilo low-poly, inspirado nos gráficos do PS1. Você controla um garoto preso em um pesadelo surreal dentro de sua escola distorcida. O objetivo é escapar desse mundo corrompido para finalmente acordar.</p>
-            <div class="project-links">
-              <a href="https://github.com/Andersonndiass/Somniphobia" target="_blank" class="link-btn primary">↗ Ver no GitHub</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 02 -->
-        <div class="project-item" data-tags="game godot">
-          <div class="project-header" onclick="toggleProject(this)">
-            <div class="project-header-left">
-              <span class="project-num">04</span>
-              <div class="project-title-row">
-                <span class="project-name">Master Mouse <i class="fa-solid fa-trophy skill-icon"></i></span>
-                <div class="project-tags">
-                  <span class="tag">Godot</span>
-                  <span class="tag">Pixelorama</span>
-                  <span class="tag">Game Dev</span>
-                  <span class="tag blue">Roguelike</span>
-                </div>
-              </div>
-            </div>
-            <span class="project-chevron">+</span>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="meta-item"> <strong>2024</strong></span>
-              <span class="meta-item"> <strong>NAVE-Rio</strong></span>
-              <span class="meta-item"><i class="fa-solid fa-trophy skill-icon"></i> <strong>Melhor Jogo do 2º Ano</strong></span>
-            </div>
-            <p class="project-desc">Jogo de terror e roguelike onde um rato precisa salvar sua família de cozinheiros malucos. Evoluindo ao longo do jogo, o jogador desbloqueia cartas de habilidades. Inspirado em Ratatouille e Vampire Survivors.</p>
-            <div class="project-links">
-              <a href="https://github.com/Andersonndiass" target="_blank" class="link-btn primary">↗ Ver no GitHub</a>
-            </div>
-          </div>
-        </div>
-        <!-- 04 -->
-
+      <div class="shell box" id="terminal">
+        <div class="term-top"><svg class="icon" aria-hidden="true"><use href="#i-term"/></svg>Terminal fa.dev</div>
+        <div class="shell-body" tabindex="0" role="log" aria-label="Saída do terminal"><p>Bem-vindo ao fa.dev 2.0.</p><p>Digite <span class="you">help</span> para ver os comandos.</p></div>
+        <form><label for="cmd">visitor@fa.dev:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"></form>
       </div>
     </div>
-  </section>
-
-  <!-- ACADÊMICO -->
-  <section id="academico">
-    <div class="section-inner">
-      <p class="section-label">// 04 acadêmico</p>
-      <h2 class="section-title">Formação & Certificações</h2>
-      <div class="divider"></div>
-
-      <h3 style="font-size:.78rem;font-family:var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem;">Formação Acadêmica</h3>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <p class="tl-date">2025 — 2028 (previsto)</p>
-          <p class="tl-title">Análise e Desenvolvimento de Sistemas</p>
-          <p class="tl-sub">Estácio · Rio de Janeiro</p>
-          <p class="tl-desc">Ênfase em lógica de programação, desenvolvimento de projetos e metodologias ágeis. Foco em resolução de problemas técnicos através do desenvolvimento de sistemas.</p>
-        </div>
-        <div class="timeline-item">
-          <p class="tl-date">2023 — 2025</p>
-          <p class="tl-title">Ensino Médio Técnico — Produção de Jogos Digitais</p>
-          <p class="tl-sub">CEJLL-Nave Rio · Rio de Janeiro</p>
-          <p class="tl-desc">Formação técnica com ênfase em lógica de programação, desenvolvimento de projetos, apresentações e trabalho em equipe.</p>
-          <div>
-            <span class="tl-badge"><i class="fa-solid fa-trophy skill-icon"></i> Melhor Jogo — Somniphobia</span>
-            <span class="tl-badge"><i class="fa-solid fa-trophy skill-icon"></i> Melhor Jogo — Master Mouse</span>
-          </div>
-        </div>
-      </div>
-
-      <h3 style="font-size:.78rem;font-family:var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin:3rem 0 1rem;">Certificações</h3>
-
-      <div class="cursos-grid">
-        <div class="curso-card">
-          <p class="curso-platform">Infinity Big Data · abr 2026</p>
-          <p class="curso-title">Python ETL Avançado e Automação Web</p>
-          <p class="curso-meta">10 horas</p>
-          <p class="curso-desc">Desenvolvimento de pipelines de dados, manipulação e tratamento de dados com Python e Pandas, integração com SQL Server.</p>
-        </div>
-        <div class="curso-card">
-          <p class="curso-platform">Infinity Big Data · fev 2026</p>
-          <p class="curso-title">SQL para Análise de Dados</p>
-          <p class="curso-meta">20 horas</p>
-          <p class="curso-desc">Queries complexas, consultas em bancos relacionais, extração, filtragem e organização de grandes volumes de dados.</p>
-        </div>
-        <div class="curso-card">
-          <p class="curso-platform">Udemy · jan 2026</p>
-          <p class="curso-title">JavaScript e TypeScript — Básico ao Avançado</p>
-          <p class="curso-meta">146 horas</p>
-          <p class="curso-desc">Desenvolvimento fullstack, Design Patterns, APIs REST, bancos NoSQL e construção de interfaces modernas.</p>
-        </div>
-        <div class="curso-card">
-          <p class="curso-platform">Hashtag Treinamentos · set 2025</p>
-          <p class="curso-title">Jornada Python</p>
-          <p class="curso-meta">8 horas</p>
-          <p class="curso-desc">Python em Data Science e Automação, bibliotecas essenciais para análise e fundamentos de Machine Learning.</p>
-        </div>
-        <div class="curso-card">
-          <p class="curso-platform">Hashtag Treinamentos · jun 2025</p>
-          <p class="curso-title">Intensivo de Análise de Dados</p>
-          <p class="curso-meta">8 horas</p>
-          <p class="curso-desc">Business Intelligence, limpeza e tratamento de dados, análise exploratória e criação de dashboards estratégicos.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <p class="footer-copy">© 2025 Francisco Anderson Sales Dias</p>
-      <div class="footer-links">
-        <a href="mailto:andersondiasss018@gmail.com">E-mail</a>
-        <a href="https://github.com/Andersonndiass" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/andersonndiass" target="_blank">LinkedIn</a>
-        <a href="Curriculo_Francisco_.pdf" download>Currículo</a>
-      </div>
-    </div>
-
-    <!-- TERMINAL -->
-    <section id="terminal-section">
-      <div class="section-inner">
-        <p class="section-label" style="text-align: center;">// terminal</p>
-        <div class="terminal">
-          <div class="terminal-header">
-            <div class="terminal-btn red"></div>
-            <div class="terminal-btn yellow"></div>
-            <div class="terminal-btn green"></div>
-          </div>
-          <div class="terminal-body" id="term-body">
-            <div class="terminal-output">
-              Bem-vindo ao terminal fa.dev v1.0.0 <br>
-              Digite <span style="color:var(--accent);">help</span> para ver os comandos disponíveis.
-            </div>
-            <div class="terminal-input-line">
-              <span class="prompt">visitor@fa.dev:~$</span>
-              <input type="text" id="term-input" class="terminal-input" autocomplete="off">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </footer>
-
-  <!-- SCRIPTS -->
-  <script>
-    const termInput = document.getElementById('term-input');
-    const termBody  = document.getElementById('term-body');
-
-    termInput.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        const val = this.value.trim().toLowerCase();
-        if (val !== '') executeCommand(val);
-        this.value = '';
-      }
-    });
-
-    function executeCommand(cmd) {
-      let response = '';
-
-      switch(cmd) {
-        case 'help':
-          response = `Comandos: <br>
-          - <span style="color:var(--accent)">about</span>: sobre mim<br>
-          - <span style="color:var(--accent)">skills</span>: tecnologias que uso<br>
-          - <span style="color:var(--accent)">sudo hack</span>: comando restrito<br>
-          - <span style="color:var(--accent)">contact</span>: entrar em contato<br>
-          - <span style="color:var(--accent)">clear</span>: limpa o terminal<br>
-          - <span style="color:var(--accent)">reboot</span>: reiniciar sistema<br>
-          - <span style="color:var(--accent)">reset</span>: comando restrito`;
-          break;
-        case 'about':
-          response = 'Dev & Data Analyst. Apaixonado por transformar dados em decisões.';
-          break;
-        case 'skills':
-          response = '[Python, SQL, Power BI, JS, React, Godot]';
-          break;
-        case 'contact':
-          response = 'Abrindo email...';
-          window.location.href = 'mailto:andersondiasss018@gmail.com';
-          break;
-        case 'sudo hire-me':
-          response = '<span style="color:var(--accent)">Acesso concedido 🤝</span>';
-          break;
-        case 'clear':
-          document.querySelectorAll('.terminal-output-log').forEach(e => e.remove());
-          return;
-        case 'sudo hack':
-          response = '<span style="color:#ff5f56;">Acesso negado. Essa tentativa foi registrada.</span>';
-          document.documentElement.style.setProperty('--accent', '#ff5f56');
-          break;
-        case 'reset':
-          response = 'Sistema restaurado com sucesso.';
-          document.documentElement.style.setProperty('--accent', '#00e5a0');
-          document.documentElement.style.setProperty('--accent2', '#00bfff');
-          break;
-        case 'reboot':
-          const flash = document.getElementById('screen-flash');
-          flash.style.opacity = '1';
-          setTimeout(() => {
-            flash.style.opacity = '0';
-            document.querySelectorAll('.terminal-output-log').forEach(e => e.remove());
-            const logLine = document.createElement('div');
-            logLine.className = 'terminal-output terminal-output-log';
-            logLine.innerHTML = `<span style="color:var(--accent)">Sistema reiniciado com sucesso.</span>`;
-            termBody.insertBefore(logLine, document.querySelector('.terminal-input-line'));
-          }, 300);
-          return;
-        default:
-          response = `Comando não reconhecido: ${cmd}. Digite 'help'.`;
-      }
-
-      const logLine = document.createElement('div');
-      logLine.className = 'terminal-output terminal-output-log';
-      logLine.innerHTML = `
-        <span class="prompt">visitor@fa.dev:~$</span> ${cmd}<br>
-        <span style="color:var(--text);">${response}</span>
-      `;
-      termBody.insertBefore(logLine, document.querySelector('.terminal-input-line'));
-      termBody.scrollTop = termBody.scrollHeight;
-    }
-  </script>
-
-  <script>
-    const counters = document.querySelectorAll('.stat-num');
-    const startCounter = (entry) => {
-      const el = entry.target;
-      const target = +el.dataset.target;
-      let count = 0;
-      const update = () => {
-        const increment = target / 60;
-        count += increment;
-        if (count < target) {
-          el.innerText = Math.floor(count) + (target >= 100 ? 'h+' : '+');
-          requestAnimationFrame(update);
-        } else {
-          el.innerText = target + (target >= 100 ? 'h+' : '+');
-        }
-      };
-      update();
-    };
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          startCounter(entry);
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(counter => counterObserver.observe(counter));
-  </script>
-
-  <script>
-    const glow = document.querySelector(".mouse-glow");
-    document.addEventListener("mousemove", (e) => {
-      glow.style.left = e.clientX + "px";
-      glow.style.top  = e.clientY + "px";
-    });
-  </script>
-
-  <script>
-    const cards = document.querySelectorAll(".skill-chip");
-    cards.forEach(card => {
-      let x = 0, y = 0, targetX = 0, targetY = 0;
-      card.addEventListener("mousemove", (e) => {
-        const rect    = card.getBoundingClientRect();
-        const mouseX  = e.clientX - rect.left;
-        const mouseY  = e.clientY - rect.top;
-        const centerX = rect.width  / 2;
-        const centerY = rect.height / 2;
-        targetX = (mouseX - centerX) * 0.15;
-        targetY = (mouseY - centerY) * 0.15;
-      });
-      card.addEventListener("mouseleave", () => { targetX = 0; targetY = 0; });
-      function animate() {
-        x += (targetX - x) * 0.9;
-        y += (targetY - y) * 0.9;
-        card.style.transform = `translate(${x}px, ${y}px)`;
-        requestAnimationFrame(animate);
-      }
-      animate();
-    });
-  </script>
-
-  <script>
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const panels     = document.querySelectorAll(".skills-panel");
-    tabButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        tabButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        panels.forEach(panel => panel.classList.remove("active"));
-        document.getElementById("panel-" + tab).classList.add("active");
-      });
-    });
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-
-  <script>
-    VanillaTilt.init(document.querySelectorAll(".stat-card"), {
-      max: 15,
-      speed: 400,
-      glare: true,
-      "max-glare": 0.2,
-      scale: 1.05
-    });
-  </script>
-
-  <script src="main.js"></script>
+    <div class="foot"><span>© 2026 Francisco Anderson Sales Dias</span><span>Rio de Janeiro</span></div>
+  </div>
+</footer>
+<script src="assets/js/efeitos.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
