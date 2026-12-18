@@ -34,7 +34,7 @@ Um texto alterado precisa ser trocado nas duas línguas.
 
 ## Efeitos
 - Tudo roda num só laço de animação e para quando sai da tela.
-- O botão de pausa no cabeçalho congela a rede, o orb, os pulsos, o anel da foto e o filme. A escolha fica salva no navegador.
+- O filme da fábrica tem botão próprio de reproduzir e pausar.
 - Com "reduzir movimento" ligado no sistema, o site mostra direto o estado final, sem animação.
 - Sem WebGL, o orb vira uma versão em CSS.
 - No terminal: `sudo hack` liga o modo alerta, `reset` desfaz e `reboot` reinicia.

@@ -156,24 +156,10 @@ html.alerta body::after { content: ""; position: fixed; inset: 0; z-index: 90; p
 @keyframes alarme { 50% { box-shadow: inset 0 0 160px rgba(255,40,40,.45); } }
 html.alerta .selo { color: #9c2323; }
 
-/* Pausa do movimento contínuo: botão no cabeçalho, escolha lembrada entre visitas */
-.movimento { display: none; }
-.js .movimento { display: inline-grid; place-items: center; flex: none; width: 42px; height: 42px; padding: 0; border-radius: 9px;
-  border: 1px solid #4a5b78; background: none; color: var(--soft); cursor: pointer; transition: color .2s, border-color .2s; }
-.js .movimento + .btn { margin-left: -14px; }
-.movimento:hover { color: #fff; border-color: var(--peri); }
-.movimento .icon { width: 16px; height: 16px; }
-.movimento .i-play, .movimento.off .i-pause { display: none; }
-.movimento.off .i-play { display: block; }
-html.parado .pulsos { opacity: 0; }
-html.parado .foto.vivo::before, html.parado .graph .orb.css { animation-play-state: paused; }
-
 /* Texto corrido sem palavra sozinha na última linha */
 p, li, figcaption { text-wrap: pretty; }
 
 @media (max-width: 760px) {
-  .js .movimento + .btn { margin-left: 0; }
-  .js .movimento { width: 44px; height: 44px; }
   .rede { -webkit-mask: linear-gradient(180deg, rgba(0,0,0,.3), #000 48%); mask: linear-gradient(180deg, rgba(0,0,0,.3), #000 48%); }
   .top li a::after { display: none; }
   .pilhas li { grid-template-columns: minmax(0, 1fr) auto auto; }
@@ -183,7 +169,6 @@ p, li, figcaption { text-wrap: pretty; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .movimento { display: none; }
   .js .scene .node { opacity: 1; scale: 1; }
   .js .scene .track span, .js .custo.scene .bar i { transform: none; }
   .rede, .graph .orb { opacity: 1; scale: 1; }
@@ -192,5 +177,5 @@ p, li, figcaption { text-wrap: pretty; }
 @media print {
   .js .scene .node { opacity: 1; scale: 1; }
   .js .scene .track span, .js .custo.scene .bar i { transform: none; }
-  .rede, .graph .orb, .pulsos, #flash, .movimento { display: none !important; }
+  .rede, .graph .orb, .pulsos, #flash { display: none !important; }
 }

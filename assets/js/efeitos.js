@@ -22,29 +22,14 @@
   const lerCores = () => { const cs = getComputedStyle(root); for (const k of ['peri', 'mint', 'fog', 'blue']) cor[k] = rgb(cs.getPropertyValue('--' + k)); };
   lerCores();
 
-  /* Um só laço de animação para tudo que se move. O botão do cabeçalho pausa o laço inteiro */
-  const ativos = new Set(); let raf = 0, antes = 0, parado = false;
-  try { parado = localStorage.getItem('fa.movimento') === 'parado'; } catch (e) { /* sem armazenamento: começa em movimento */ }
-  if (parado && !calm) root.classList.add('parado');
+  /* Um só laço de animação para tudo que se move */
+  const ativos = new Set(); let raf = 0, antes = 0;
   const quadro = t => {
     const dt = antes ? Math.min(64, t - antes) : 16; antes = t;
     ativos.forEach(f => f(t, dt));
-    if (ativos.size && !parado) raf = requestAnimationFrame(quadro); else { raf = 0; antes = 0; }
+    if (ativos.size) raf = requestAnimationFrame(quadro); else { raf = 0; antes = 0; }
   };
-  const liga = f => {
-    if (calm) return;
-    ativos.add(f);
-    if (parado) requestAnimationFrame(t => f(t, 16)); /* pausado: um quadro parado */
-    else if (!raf) raf = requestAnimationFrame(quadro);
-  };
-  function movimento(ligar) {
-    parado = !ligar;
-    root.classList.toggle('parado', parado);
-    try { if (parado) localStorage.setItem('fa.movimento', 'parado'); else localStorage.removeItem('fa.movimento'); } catch (e) { /* segue sem lembrar */ }
-    if (parado) { cancelAnimationFrame(raf); raf = 0; antes = 0; }
-    else if (ativos.size && !raf) raf = requestAnimationFrame(quadro);
-    doc.dispatchEvent(new CustomEvent('fx:movimento', { detail: { parado } }));
-  }
+  const liga = f => { if (calm) return; ativos.add(f); if (!raf) raf = requestAnimationFrame(quadro); };
   const desliga = f => { ativos.delete(f); };
   const visivel = (el, dentro, fora, limiar = 0) => {
     if (!('IntersectionObserver' in window)) { dentro(); return; }
@@ -135,7 +120,7 @@
       const n = Math.max(24, Math.min(small ? 40 : 92, Math.round(W * H / 14000)));
       pts = Array.from({ length: n }, () => { const a = Math.random() * 6.283, v = 5 + Math.random() * 11; return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: .9 + Math.random() * 1.2 }; });
       pacotes = [];
-      if (calm || parado) desenhar(0, 0); /* parado: redesenha o quadro fixo no novo tamanho */
+      if (calm) desenhar(0, 0);
     };
     if (fine && !calm) {
       hero.addEventListener('pointermove', e => { cx = e.clientX; cy = e.clientY; }, { passive: true });
@@ -143,7 +128,7 @@
     }
     medindo(hero, medir);
     visivel(hero, () => liga(desenhar), () => desliga(desenhar));
-    doc.addEventListener('fx:tema', () => { luz = brilho(); if (calm || parado) desenhar(0, 0); });
+    doc.addEventListener('fx:tema', () => { luz = brilho(); if (calm) desenhar(0, 0); });
   }
 
   /* 2. Pulsos de dados nos fios da equipe de agentes */
@@ -509,12 +494,6 @@ col=pow(tone(col),vec3(1./2.2));gl_FragColor=vec4(col*al,al);}`;
   ob = orbe();
   leitura();
   if (!calm) {
-    const bt = $('.movimento');
-    if (bt) {
-      const rotulo = () => { const t = parado ? (EN ? 'Resume animations' : 'Retomar animações') : (EN ? 'Pause animations' : 'Pausar animações'); bt.setAttribute('aria-label', t); bt.title = t; bt.classList.toggle('off', parado); };
-      rotulo();
-      bt.addEventListener('click', () => { movimento(parado); rotulo(); });
-    }
     if (fine) {
       $$('.night').forEach(el => luz(el, '--mx', '--my'));
       $$('.panel').forEach(el => luz(el, '--px', '--py'));
@@ -537,5 +516,5 @@ col=pow(tone(col),vec3(1./2.2));gl_FragColor=vec4(col*al,al);}`;
     }
   }
 
-  window.fx = { cena, responder, digitar, decifrar, faisca, tremer, alerta, flash, movimento, parado: () => parado };
+  window.fx = { cena, responder, digitar, decifrar, faisca, tremer, alerta, flash };
 })();
